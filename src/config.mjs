@@ -19,8 +19,8 @@ export function loadConfig(env = process.env, argv = process.argv.slice(2)) {
       flags.runDir = argv[i + 1];
       i++;
     } else if (arg === '--max-issues' && argv[i + 1]) {
-      const parsed = parseInt(argv[i + 1], 10);
-      if (!isNaN(parsed)) flags.maxIssues = parsed;
+      const parsed = Number.parseInt(argv[i + 1], 10);
+      if (!Number.isNaN(parsed)) flags.maxIssues = parsed;
       i++;
     }
   }
@@ -32,8 +32,8 @@ export function loadConfig(env = process.env, argv = process.argv.slice(2)) {
   const dateStr = `${year}-${month}-${day}`;
 
   const runDir = flags.runDir || `runs/${dateStr}`;
-  const maxIssues = flags.maxIssues !== null ? flags.maxIssues : (env.NIGHTCREW_MAX_ISSUES ? parseInt(env.NIGHTCREW_MAX_ISSUES, 10) : 10);
-  const paceMs = env.NIGHTCREW_PACE_MS ? parseInt(env.NIGHTCREW_PACE_MS, 10) : 0;
+  const maxIssues = flags.maxIssues !== null ? flags.maxIssues : (env.NIGHTCREW_MAX_ISSUES ? Number.parseInt(env.NIGHTCREW_MAX_ISSUES, 10) : 10);
+  const paceMs = env.NIGHTCREW_PACE_MS ? Number.parseInt(env.NIGHTCREW_PACE_MS, 10) : 0;
 
   // dryRun is true by default and only --live makes it false (NIGHTCREW_DRY_RUN=0 alone must NOT enable live). --dry-run forces true.
   if (argv.includes('--dry-run')) {
@@ -50,8 +50,8 @@ export function loadConfig(env = process.env, argv = process.argv.slice(2)) {
     resume: flags.resume,
     runDir,
     date: dateStr,
-    maxIssues: isNaN(maxIssues) ? 10 : maxIssues,
-    paceMs: isNaN(paceMs) ? 1000 : paceMs,
+    maxIssues: Number.isNaN(maxIssues) ? 10 : maxIssues,
+    paceMs: Number.isNaN(paceMs) ? 1000 : paceMs,
     sonar: {
       hostUrl: env.SONAR_HOST_URL || 'https://sonarcloud.io',
       token: env.SONAR_TOKEN || '',

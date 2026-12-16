@@ -27,7 +27,14 @@ export function runTests(config) {
     return { passed: null, skipped: true, stdoutTail: 'Tests skipped in dry-run' };
   }
   const targetDir = config.targetDir || process.cwd();
-  const res = spawnSync('npm', ['test'], { cwd: targetDir, encoding: 'utf8', env: process.env });
+  const res = spawnSync('npm', ['test'], { 
+    cwd: targetDir, 
+    encoding: 'utf8', 
+    env: {
+      PATH: '/usr/local/bin:/usr/bin:/bin',
+      HOME: process.env.HOME
+    } 
+  });
   const passed = res.status === 0;
   const stdoutTail = (res.stdout + '\n' + res.stderr).slice(-2000);
   return { passed, skipped: false, stdoutTail };
