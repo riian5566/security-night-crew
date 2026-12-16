@@ -65,7 +65,7 @@ This starts a crew job, SIGKILLs it mid-fix-queue, restarts it, and checks that 
 
 ## Status (2026-12-17)
 - SonarQube Cloud project `riian5566_security-night-crew` is analyzed (automatic analysis on push); the crew scanner reads real issues + quality-gate status via the SonarQube API.
-- First scan: quality gate ERROR (`new_security_rating` 4), 19 open issues. All 19 were fixed through Tirion headless in batches (path-traversal confinement in the pull-the-plug script, spawn-input validation, fixed PATH for test runs, `Number.*` parsing, no summary logging) — see git history. Gate re-check after re-analysis is recorded in the morning report.
+- First scan: quality gate ERROR (`new_security_rating` 4), 19 open issues. All 19 were fixed through Tirion headless in batches (path-traversal confinement in the pull-the-plug script, spawn-input validation, fixed PATH for test runs, `Number.*` parsing, no summary logging) — see git history. After re-analysis: **quality gate OK, 0 open issues** (verified via the crew scanner against the live SonarQube API).
 
 ## Limitations
 - Live PR creation requires valid GitHub credentials and open permissions.
