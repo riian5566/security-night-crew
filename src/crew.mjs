@@ -43,7 +43,9 @@ export function createModel(config) {
     id: 'nightcrew-model',
     baseUrl: config.model.baseUrl,
     model: config.model.name,
-    apiKey: config.model.apiKey
+    apiKey: config.model.apiKey,
+    // Free-tier Gemini quota is tight: retry 429/5xx with backoff.
+    retry: true
   });
 }
 
@@ -321,6 +323,10 @@ export async function runCrew(config) {
     }
   }));
 
+  const modelInstance = createModel(config);
+  const providers = new ProviderRegistry();
+  providers.register(modelInstance);
+
   const rankerSpec = {
     id: 'ranker',
     name: 'Queue Prioritizer',
@@ -357,21 +363,31 @@ export async function runCrew(config) {
   const checkpointPath = path.join(config.runDir, 'checkpoint.json');
   const checkpointsLog = path.join(config.runDir, 'checkpoints.jsonl');
 
-  const onEvent = async (event) => {
-    if (event.kind === 'workflow.checkpointed') {
-      const data = JSON.stringify({ workflowRunId: event.workflowRunId, checkpoint: event.checkpoint }, null, 2);
-      const tmp = checkpointPath + '.tmp';
-      fs.writeFileSync(tmp, data);
-      fs.renameSync(tmp, checkpointPath);
-      fs.appendFileSync(checkpointsLog, JSON.stringify({
-        phase: event.checkpoint.phase,
-        superstep: event.checkpoint.superstep,
-        next: event.checkpoint.nextNodeIds
-      }) + '\n');
-    }
+  // Omega library checkpoint saver (cookbook 39 pattern): write-through
+  // tmp+rename at every superstep, awaited before the next step starts
+  // (durability: 'sync'). The CLI `omega workflow run` does not checkpoint
+  // mid-run, so the crew always runs through AgentWorkflowRunner directly.
+  const onCheckpoint = (checkpoint, context) => {
+    const data = JSON.stringify({ workflowRunId: context.workflowRunId, checkpoint }, null, 2);
+    const tmp = checkpointPath + '.tmp';
+    fs.writeFileSync(tmp, data);
+    fs.renameSync(tmp, checkpointPath);
+    fs.appendFileSync(checkpointsLog, JSON.stringify({
+      ts: new Date().toISOString(),
+      phase: checkpoint.phase,
+      superstep: checkpoint.superstep,
+      completed: checkpoint.completedNodeIds,
+      next: checkpoint.nextNodeIds
+    }) + '\n');
+    heartbeat(config.runDir, { checkpointSuperstep: checkpoint.superstep, phase: checkpoint.phase });
   };
 
-  const runner = new AgentWorkflowRunner({ runtime, agents: [rankerSpec, reporterSpec], onEvent });
+  const runner = new AgentWorkflowRunner({
+    runtime,
+    agents: [rankerSpec, reporterSpec],
+    onCheckpoint,
+    durability: 'sync'
+  });
 
   let runResult;
   if (config.resume && fs.existsSync(checkpointPath)) {
@@ -379,13 +395,17 @@ export async function runCrew(config) {
       const saved = JSON.parse(fs.readFileSync(checkpointPath, 'utf8'));
       const phase = saved.checkpoint?.phase;
       const nextNodeIds = saved.checkpoint?.nextNodeIds || [];
-      if (phase === 'completed' || nextNodeIds.length === 0) {
+      if (phase === 'finished' || nextNodeIds.length === 0) {
         logger.info('Previous run already completed, skipping resume', { phase, nextNodeIds });
         const reportPath = path.join(config.runDir, 'morning-report.md');
         return { status: 'already-complete', runDir: config.runDir, reportPath };
       }
       logger.info('Resuming workflow from checkpoint', { superstep: saved.checkpoint?.superstep, next: nextNodeIds });
-      runResult = await runner.resume(workflow, { input: saved.checkpoint.state.input }, { checkpoint: saved.checkpoint });
+      runResult = await runner.resume(
+        workflow,
+        { input: { date: config.date, runDir: config.runDir } },
+        { checkpoint: saved.checkpoint, runId: saved.workflowRunId }
+      );
       logger.info('Resumed run completed/next node ids', { nextNodeIds });
     } catch (err) {
       logger.warn('Failed to resume from checkpoint, starting fresh', { error: err.message });
@@ -395,7 +415,11 @@ export async function runCrew(config) {
     runResult = await runner.run(workflow, { input: { date: config.date, runDir: config.runDir } });
   }
 
-  logger.info('Workflow run completed', { runResult });
+  logger.info('Workflow run completed', {
+    status: runResult.status,
+    supersteps: runResult.supersteps,
+    workflowRunId: runResult.id
+  });
   const reportPath = path.join(config.runDir, 'morning-report.md');
   return { status: 'complete', runDir: config.runDir, reportPath };
 }
