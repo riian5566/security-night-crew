@@ -3,19 +3,35 @@
 // and verify it resumes from the Omega checkpoint without repeating
 // finished steps or finished issues.
 //
-// Usage: node scripts/pull-the-plug.mjs [run-dir]
-// Default run-dir: runs/pull-the-plug-<today>. Evidence (events.jsonl,
-// checkpoints.jsonl, issues-state snapshots, summary.md) lands in run-dir.
+// Usage: node scripts/pull-the-plug.mjs [run-name]
+// Default run-name: pull-the-plug-<today>. Evidence (events.jsonl,
+// checkpoints.jsonl, issues-state snapshots, summary.md) lands in runs/<run-name>.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
 const today = new Date().toISOString().slice(0, 10);
-const runDir = process.argv[2] || `runs/pull-the-plug-${today}`;
+const runName = process.argv[2] || `pull-the-plug-${today}`;
+
+if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(runName) || runName.includes('..')) {
+  console.error('Invalid run name');
+  process.exit(2);
+}
+
+const runsDir = path.join(process.cwd(), 'runs');
+const runDir = path.join(runsDir, runName);
+
+if (!runDir.startsWith(runsDir + path.sep)) {
+  console.error('Invalid run directory');
+  process.exit(2);
+}
+
 const paceMs = 3000;
 const maxIssues = 6;
 
-fs.rmSync(runDir, { recursive: true, force: true });
+if (fs.existsSync(runDir)) {
+  fs.rmSync(runDir, { recursive: true, force: true });
+}
 fs.mkdirSync(runDir, { recursive: true });
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -26,7 +42,14 @@ function startCrew(logName) {
   const child = spawn(process.execPath, [
     'src/cli.mjs', '--offline', '--dry-run',
     '--run-dir', runDir, '--max-issues', String(maxIssues)
-  ], { env: { ...process.env, NIGHTCREW_PACE_MS: String(paceMs) } });
+  ], {
+    shell: false,
+    env: {
+      PATH: '/usr/local/bin:/usr/bin:/bin',
+      HOME: process.env.HOME,
+      NIGHTCREW_PACE_MS: String(paceMs)
+    }
+  });
   child.stdout.pipe(log);
   child.stderr.pipe(log);
   return child;
@@ -37,7 +60,10 @@ function readJson(file, fallback) {
 }
 
 const timeline = [];
-const mark = (msg) => { timeline.push(`- ${now()} ${msg}`); console.log(msg); };
+const mark = (msg) => {
+  timeline.push(`- ${now()} ${msg}`);
+  console.log(msg.replace(runDir, '<run-dir>'));
+};
 
 // --- Phase 1: run until at least 2 issues are done, then SIGKILL. ---
 mark(`phase 1: starting crew (offline, pace ${paceMs}ms, max ${maxIssues} issues)`);
@@ -136,5 +162,7 @@ const summary = [
   ''
 ].join('\n');
 fs.writeFileSync(path.join(runDir, 'summary.md'), summary);
-console.log(summary);
+console.log('Test result: ' + (passed ? 'PASS' : 'FAIL'));
+console.log('Check results:');
+checks.forEach(c => console.log(`- ${c.name}: ${c.ok ? 'OK' : 'FAIL'}`));
 process.exit(passed ? 0 : 1);
