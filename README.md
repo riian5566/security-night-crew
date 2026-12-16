@@ -61,6 +61,11 @@ This starts a crew job, SIGKILLs it mid-fix-queue, restarts it, and checks that 
 3. Add `SONAR_TOKEN` as a GitHub repository secret.
 4. Configure `sonar-project.properties` with your project key and organization.
 5. Copy `docs/sonar-workflow.yml` to `.github/workflows/sonar.yml` (kept as a template because the pushing token lacked the `workflow` scope).
+6. For the crew scanner, export `SONAR_TOKEN` (your user token), `SONAR_PROJECT_KEY`, and `SONAR_ORGANIZATION`; `SONAR_HOST_URL` defaults to `https://sonarcloud.io`. The token is only read from the environment — never commit it. If you keep the token in a secret manager, point `SONAR_HOST_URL` at a localhost proxy that injects it and set `SONAR_TOKEN` to a dummy value; the crew code stays identical.
+
+## Status (2026-12-17)
+- SonarQube Cloud project `riian5566_security-night-crew` is analyzed (automatic analysis on push); the crew scanner reads real issues + quality-gate status via the SonarQube API.
+- First scan: quality gate ERROR (`new_security_rating` 4), 19 open issues. All 19 were fixed through Tirion headless in batches (path-traversal confinement in the pull-the-plug script, spawn-input validation, fixed PATH for test runs, `Number.*` parsing, no summary logging) — see git history. Gate re-check after re-analysis is recorded in the morning report.
 
 ## Limitations
 - Live PR creation requires valid GitHub credentials and open permissions.
