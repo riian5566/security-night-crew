@@ -21,6 +21,14 @@ Security Night Crew operates during off-hours to scan codebases against SonarQub
 ## Crash-Safety & Pull-the-Plug Resilience
 Night Crew persists per-issue state checkpoints (`issues-state.json`, `checkpoint.json`, `events.jsonl`, `heartbeat.json`). If killed abruptly (pull-the-plug test), restarting the process loads the checkpoint and resumes seamlessly without repeating completed remediation tasks or opening duplicate PRs.
 
+The workflow runs through Omega's library `AgentWorkflowRunner` with a write-through checkpoint saver (`onCheckpoint`, tmp-file + rename, sync durability) — not the Omega CLI, which does not checkpoint mid-run. Verify it yourself:
+
+```bash
+node scripts/pull-the-plug.mjs
+```
+
+This starts a crew job, SIGKILLs it mid-fix-queue, restarts it, and checks that finished steps/issues are not repeated. Evidence from our 2026-12-17 run (PASS) is committed in [`runs/pull-the-plug-2026-12-17/`](runs/pull-the-plug-2026-12-17/summary.md).
+
 ## Quickstart (Offline / Dry-Run)
 1. Install dependencies: `npm install`
 2. Run offline simulation: `node src/cli.mjs --offline --dry-run`

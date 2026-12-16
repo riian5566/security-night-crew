@@ -1,0 +1,203 @@
+{
+  "workflowRunId": "workflow_run_04ae07e9-d051-4298-b26e-8a112589287a",
+  "checkpoint": {
+    "id": "workflow_checkpoint_462d2b92-f27e-49b5-b0f0-f9f4cbbeaee4",
+    "phase": "after_superstep",
+    "superstep": 3,
+    "createdAt": "2026-12-16T21:10:08.444Z",
+    "completedNodeIds": [
+      "input",
+      "scan_issues",
+      "rank_issues",
+      "ranker"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scan_issues",
+      "rank_issues",
+      "ranker"
+    ],
+    "matchedEdgeIds": [
+      "input-scan-issues",
+      "scan-issues-rank-issues",
+      "rank-issues-ranker",
+      "ranker-fix-queue"
+    ],
+    "nextNodeIds": [
+      "fix_queue"
+    ],
+    "state": {
+      "input": {
+        "date": "2026-12-16",
+        "runDir": "runs/pull-the-plug-2026-12-17"
+      },
+      "nodes": {
+        "input": {
+          "date": "2026-12-16",
+          "runDir": "runs/pull-the-plug-2026-12-17"
+        },
+        "scan_issues": {
+          "id": "tool_call_70de022a-f442-47f4-851e-b0320ad16686",
+          "name": "scan_issues",
+          "ok": true,
+          "content": {
+            "count": 8,
+            "source": "seed",
+            "issuesJson": "[{\"key\":\"SEED-1\",\"rule\":\"javascript:S1125\",\"severity\":\"MAJOR\",\"type\":\"CODE_SMELL\",\"component\":\"src/target/sample.mjs\",\"line\":4,\"message\":\"Remove unnecessary boolean literal or comparison.\"},{\"key\":\"SEED-2\",\"rule\":\"javascript:S112\",\"severity\":\"CRITICAL\",\"type\":\"BUG\",\"component\":\"src/target/sample.mjs\",\"line\":9,\"message\":\"Do not throw generic Error objects, use specialized error classes.\"},{\"key\":\"SEED-3\",\"rule\":\"javascript:S1871\",\"severity\":\"MINOR\",\"type\":\"CODE_SMELL\",\"component\":\"src/target/sample.mjs\",\"line\":12,\"message\":\"Unused local variable x.\"},{\"key\":\"SEED-4\",\"rule\":\"javascript:S2143\",\"severity\":\"BLOCKER\",\"type\":\"VULNERABILITY\",\"component\":\"src/target/sample.mjs\",\"line\":15,\"message\":\"ParseInt without radix parameter.\"},{\"key\":\"SEED-5\",\"rule\":\"javascript:S3358\",\"severity\":\"MAJOR\",\"type\":\"CODE_SMELL\",\"component\":\"src/target/sample.mjs\",\"line\":18,\"message\":\"This issue needs product decision before proceeding with architecture changes.\"},{\"key\":\"SEED-6\",\"rule\":\"javascript:S3776\",\"severity\":\"CRITICAL\",\"type\":\"SECURITY_HOTSPOT\",\"component\":\"src/target/sample.mjs\",\"line\":22,\"message\":\"Refactor code to reduce cognitive complexity.\"},{\"key\":\"SEED-7\",\"rule\":\"javascript:S1481\",\"severity\":\"INFO\",\"type\":\"CODE_SMELL\",\"component\":\"src/target/sample.mjs\",\"line\":25,\"message\":\"Remove unused function parameter.\"},{\"key\":\"SEED-8\",\"rule\":\"javascript:S1313\",\"severity\":\"MAJOR\",\"type\":\"BUG\",\"component\":\"src/target/sample.mjs\",\"line\":28,\"message\":\"Fix hardcoded credentials or sensitive endpoint.\"}]"
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        },
+        "rank_issues": {
+          "id": "tool_call_4bfa2f9e-8cbb-4dfe-9d4c-4b53d4f0a846",
+          "name": "rank_issues",
+          "ok": true,
+          "content": {
+            "queued": 6,
+            "skipped": 2,
+            "queueJson": "[{\"issue\":{\"key\":\"SEED-4\",\"rule\":\"javascript:S2143\",\"severity\":\"BLOCKER\",\"type\":\"VULNERABILITY\",\"component\":\"src/target/sample.mjs\",\"line\":15,\"message\":\"ParseInt without radix parameter.\"},\"score\":45},{\"issue\":{\"key\":\"SEED-6\",\"rule\":\"javascript:S3776\",\"severity\":\"CRITICAL\",\"type\":\"SECURITY_HOTSPOT\",\"component\":\"src/target/sample.mjs\",\"line\":22,\"message\":\"Refactor code to reduce cognitive complexity.\"},\"score\":34},{\"issue\":{\"key\":\"SEED-2\",\"rule\":\"javascript:S112\",\"severity\":\"CRITICAL\",\"type\":\"BUG\",\"component\":\"src/target/sample.mjs\",\"line\":9,\"message\":\"Do not throw generic Error objects, use specialized error classes.\"},\"score\":24},{\"issue\":{\"key\":\"SEED-8\",\"rule\":\"javascript:S1313\",\"severity\":\"MAJOR\",\"type\":\"BUG\",\"component\":\"src/target/sample.mjs\",\"line\":28,\"message\":\"Fix hardcoded credentials or sensitive endpoint.\"},\"score\":23},{\"issue\":{\"key\":\"SEED-1\",\"rule\":\"javascript:S1125\",\"severity\":\"MAJOR\",\"type\":\"CODE_SMELL\",\"component\":\"src/target/sample.mjs\",\"line\":4,\"message\":\"Remove unnecessary boolean literal or comparison.\"},\"score\":13},{\"issue\":{\"key\":\"SEED-3\",\"rule\":\"javascript:S1871\",\"severity\":\"MINOR\",\"type\":\"CODE_SMELL\",\"component\":\"src/target/sample.mjs\",\"line\":12,\"message\":\"Unused local variable x.\"},\"score\":12}]"
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        },
+        "ranker": {
+          "id": "run_401338f9-1dc4-4885-b36c-bafc6f6e4fde",
+          "agentId": "ranker",
+          "sessionId": "session_ce079530-41e3-425e-8c06-b62b5c3a0270",
+          "traceId": "trace_feac5c52-0298-4397-999f-135dbce98f02",
+          "content": "Offline analysis of: Review queue: [{\"issue\":{\"key\":\"SEED-4\",\"rule\":\"javascript:S2143\",\"severity\":\"BLOCKER\",\"type\":\"VULNE. Recommendation: maintain high standards, verify zero regressions.",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-16T21:10:08.365Z",
+          "endedAt": "2026-12-16T21:10:08.369Z",
+          "input": {
+            "date": "2026-12-16",
+            "runDir": "runs/pull-the-plug-2026-12-17"
+          },
+          "output": {
+            "date": "2026-12-16",
+            "runDir": "runs/pull-the-plug-2026-12-17"
+          }
+        },
+        {
+          "nodeId": "scan_issues",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-16T21:10:08.373Z",
+          "endedAt": "2026-12-16T21:10:08.379Z",
+          "input": {
+            "date": "2026-12-16",
+            "runDir": "runs/pull-the-plug-2026-12-17"
+          },
+          "output": {
+            "id": "tool_call_70de022a-f442-47f4-851e-b0320ad16686",
+            "name": "scan_issues",
+            "ok": true,
+            "content": {
+              "count": 8,
+              "source": "seed",
+              "issuesJson": "[{\"key\":\"SEED-1\",\"rule\":\"javascript:S1125\",\"severity\":\"MAJOR\",\"type\":\"CODE_SMELL\",\"component\":\"src/target/sample.mjs\",\"line\":4,\"message\":\"Remove unnecessary boolean literal or comparison.\"},{\"key\":\"SEED-2\",\"rule\":\"javascript:S112\",\"severity\":\"CRITICAL\",\"type\":\"BUG\",\"component\":\"src/target/sample.mjs\",\"line\":9,\"message\":\"Do not throw generic Error objects, use specialized error classes.\"},{\"key\":\"SEED-3\",\"rule\":\"javascript:S1871\",\"severity\":\"MINOR\",\"type\":\"CODE_SMELL\",\"component\":\"src/target/sample.mjs\",\"line\":12,\"message\":\"Unused local variable x.\"},{\"key\":\"SEED-4\",\"rule\":\"javascript:S2143\",\"severity\":\"BLOCKER\",\"type\":\"VULNERABILITY\",\"component\":\"src/target/sample.mjs\",\"line\":15,\"message\":\"ParseInt without radix parameter.\"},{\"key\":\"SEED-5\",\"rule\":\"javascript:S3358\",\"severity\":\"MAJOR\",\"type\":\"CODE_SMELL\",\"component\":\"src/target/sample.mjs\",\"line\":18,\"message\":\"This issue needs product decision before proceeding with architecture changes.\"},{\"key\":\"SEED-6\",\"rule\":\"javascript:S3776\",\"severity\":\"CRITICAL\",\"type\":\"SECURITY_HOTSPOT\",\"component\":\"src/target/sample.mjs\",\"line\":22,\"message\":\"Refactor code to reduce cognitive complexity.\"},{\"key\":\"SEED-7\",\"rule\":\"javascript:S1481\",\"severity\":\"INFO\",\"type\":\"CODE_SMELL\",\"component\":\"src/target/sample.mjs\",\"line\":25,\"message\":\"Remove unused function parameter.\"},{\"key\":\"SEED-8\",\"rule\":\"javascript:S1313\",\"severity\":\"MAJOR\",\"type\":\"BUG\",\"component\":\"src/target/sample.mjs\",\"line\":28,\"message\":\"Fix hardcoded credentials or sensitive endpoint.\"}]"
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_70de022a-f442-47f4-851e-b0320ad16686",
+            "name": "scan_issues",
+            "ok": true,
+            "content": {
+              "count": 8,
+              "source": "seed",
+              "issuesJson": "[{\"key\":\"SEED-1\",\"rule\":\"javascript:S1125\",\"severity\":\"MAJOR\",\"type\":\"CODE_SMELL\",\"component\":\"src/target/sample.mjs\",\"line\":4,\"message\":\"Remove unnecessary boolean literal or comparison.\"},{\"key\":\"SEED-2\",\"rule\":\"javascript:S112\",\"severity\":\"CRITICAL\",\"type\":\"BUG\",\"component\":\"src/target/sample.mjs\",\"line\":9,\"message\":\"Do not throw generic Error objects, use specialized error classes.\"},{\"key\":\"SEED-3\",\"rule\":\"javascript:S1871\",\"severity\":\"MINOR\",\"type\":\"CODE_SMELL\",\"component\":\"src/target/sample.mjs\",\"line\":12,\"message\":\"Unused local variable x.\"},{\"key\":\"SEED-4\",\"rule\":\"javascript:S2143\",\"severity\":\"BLOCKER\",\"type\":\"VULNERABILITY\",\"component\":\"src/target/sample.mjs\",\"line\":15,\"message\":\"ParseInt without radix parameter.\"},{\"key\":\"SEED-5\",\"rule\":\"javascript:S3358\",\"severity\":\"MAJOR\",\"type\":\"CODE_SMELL\",\"component\":\"src/target/sample.mjs\",\"line\":18,\"message\":\"This issue needs product decision before proceeding with architecture changes.\"},{\"key\":\"SEED-6\",\"rule\":\"javascript:S3776\",\"severity\":\"CRITICAL\",\"type\":\"SECURITY_HOTSPOT\",\"component\":\"src/target/sample.mjs\",\"line\":22,\"message\":\"Refactor code to reduce cognitive complexity.\"},{\"key\":\"SEED-7\",\"rule\":\"javascript:S1481\",\"severity\":\"INFO\",\"type\":\"CODE_SMELL\",\"component\":\"src/target/sample.mjs\",\"line\":25,\"message\":\"Remove unused function parameter.\"},{\"key\":\"SEED-8\",\"rule\":\"javascript:S1313\",\"severity\":\"MAJOR\",\"type\":\"BUG\",\"component\":\"src/target/sample.mjs\",\"line\":28,\"message\":\"Fix hardcoded credentials or sensitive endpoint.\"}]"
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          }
+        },
+        {
+          "nodeId": "rank_issues",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-16T21:10:08.381Z",
+          "endedAt": "2026-12-16T21:10:08.383Z",
+          "input": {
+            "id": "tool_call_70de022a-f442-47f4-851e-b0320ad16686",
+            "name": "scan_issues",
+            "ok": true,
+            "content": {
+              "count": 8,
+              "source": "seed",
+              "issuesJson": "[{\"key\":\"SEED-1\",\"rule\":\"javascript:S1125\",\"severity\":\"MAJOR\",\"type\":\"CODE_SMELL\",\"component\":\"src/target/sample.mjs\",\"line\":4,\"message\":\"Remove unnecessary boolean literal or comparison.\"},{\"key\":\"SEED-2\",\"rule\":\"javascript:S112\",\"severity\":\"CRITICAL\",\"type\":\"BUG\",\"component\":\"src/target/sample.mjs\",\"line\":9,\"message\":\"Do not throw generic Error objects, use specialized error classes.\"},{\"key\":\"SEED-3\",\"rule\":\"javascript:S1871\",\"severity\":\"MINOR\",\"type\":\"CODE_SMELL\",\"component\":\"src/target/sample.mjs\",\"line\":12,\"message\":\"Unused local variable x.\"},{\"key\":\"SEED-4\",\"rule\":\"javascript:S2143\",\"severity\":\"BLOCKER\",\"type\":\"VULNERABILITY\",\"component\":\"src/target/sample.mjs\",\"line\":15,\"message\":\"ParseInt without radix parameter.\"},{\"key\":\"SEED-5\",\"rule\":\"javascript:S3358\",\"severity\":\"MAJOR\",\"type\":\"CODE_SMELL\",\"component\":\"src/target/sample.mjs\",\"line\":18,\"message\":\"This issue needs product decision before proceeding with architecture changes.\"},{\"key\":\"SEED-6\",\"rule\":\"javascript:S3776\",\"severity\":\"CRITICAL\",\"type\":\"SECURITY_HOTSPOT\",\"component\":\"src/target/sample.mjs\",\"line\":22,\"message\":\"Refactor code to reduce cognitive complexity.\"},{\"key\":\"SEED-7\",\"rule\":\"javascript:S1481\",\"severity\":\"INFO\",\"type\":\"CODE_SMELL\",\"component\":\"src/target/sample.mjs\",\"line\":25,\"message\":\"Remove unused function parameter.\"},{\"key\":\"SEED-8\",\"rule\":\"javascript:S1313\",\"severity\":\"MAJOR\",\"type\":\"BUG\",\"component\":\"src/target/sample.mjs\",\"line\":28,\"message\":\"Fix hardcoded credentials or sensitive endpoint.\"}]"
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          },
+          "output": {
+            "id": "tool_call_4bfa2f9e-8cbb-4dfe-9d4c-4b53d4f0a846",
+            "name": "rank_issues",
+            "ok": true,
+            "content": {
+              "queued": 6,
+              "skipped": 2,
+              "queueJson": "[{\"issue\":{\"key\":\"SEED-4\",\"rule\":\"javascript:S2143\",\"severity\":\"BLOCKER\",\"type\":\"VULNERABILITY\",\"component\":\"src/target/sample.mjs\",\"line\":15,\"message\":\"ParseInt without radix parameter.\"},\"score\":45},{\"issue\":{\"key\":\"SEED-6\",\"rule\":\"javascript:S3776\",\"severity\":\"CRITICAL\",\"type\":\"SECURITY_HOTSPOT\",\"component\":\"src/target/sample.mjs\",\"line\":22,\"message\":\"Refactor code to reduce cognitive complexity.\"},\"score\":34},{\"issue\":{\"key\":\"SEED-2\",\"rule\":\"javascript:S112\",\"severity\":\"CRITICAL\",\"type\":\"BUG\",\"component\":\"src/target/sample.mjs\",\"line\":9,\"message\":\"Do not throw generic Error objects, use specialized error classes.\"},\"score\":24},{\"issue\":{\"key\":\"SEED-8\",\"rule\":\"javascript:S1313\",\"severity\":\"MAJOR\",\"type\":\"BUG\",\"component\":\"src/target/sample.mjs\",\"line\":28,\"message\":\"Fix hardcoded credentials or sensitive endpoint.\"},\"score\":23},{\"issue\":{\"key\":\"SEED-1\",\"rule\":\"javascript:S1125\",\"severity\":\"MAJOR\",\"type\":\"CODE_SMELL\",\"component\":\"src/target/sample.mjs\",\"line\":4,\"message\":\"Remove unnecessary boolean literal or comparison.\"},\"score\":13},{\"issue\":{\"key\":\"SEED-3\",\"rule\":\"javascript:S1871\",\"severity\":\"MINOR\",\"type\":\"CODE_SMELL\",\"component\":\"src/target/sample.mjs\",\"line\":12,\"message\":\"Unused local variable x.\"},\"score\":12}]"
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_4bfa2f9e-8cbb-4dfe-9d4c-4b53d4f0a846",
+            "name": "rank_issues",
+            "ok": true,
+            "content": {
+              "queued": 6,
+              "skipped": 2,
+              "queueJson": "[{\"issue\":{\"key\":\"SEED-4\",\"rule\":\"javascript:S2143\",\"severity\":\"BLOCKER\",\"type\":\"VULNERABILITY\",\"component\":\"src/target/sample.mjs\",\"line\":15,\"message\":\"ParseInt without radix parameter.\"},\"score\":45},{\"issue\":{\"key\":\"SEED-6\",\"rule\":\"javascript:S3776\",\"severity\":\"CRITICAL\",\"type\":\"SECURITY_HOTSPOT\",\"component\":\"src/target/sample.mjs\",\"line\":22,\"message\":\"Refactor code to reduce cognitive complexity.\"},\"score\":34},{\"issue\":{\"key\":\"SEED-2\",\"rule\":\"javascript:S112\",\"severity\":\"CRITICAL\",\"type\":\"BUG\",\"component\":\"src/target/sample.mjs\",\"line\":9,\"message\":\"Do not throw generic Error objects, use specialized error classes.\"},\"score\":24},{\"issue\":{\"key\":\"SEED-8\",\"rule\":\"javascript:S1313\",\"severity\":\"MAJOR\",\"type\":\"BUG\",\"component\":\"src/target/sample.mjs\",\"line\":28,\"message\":\"Fix hardcoded credentials or sensitive endpoint.\"},\"score\":23},{\"issue\":{\"key\":\"SEED-1\",\"rule\":\"javascript:S1125\",\"severity\":\"MAJOR\",\"type\":\"CODE_SMELL\",\"component\":\"src/target/sample.mjs\",\"line\":4,\"message\":\"Remove unnecessary boolean literal or comparison.\"},\"score\":13},{\"issue\":{\"key\":\"SEED-3\",\"rule\":\"javascript:S1871\",\"severity\":\"MINOR\",\"type\":\"CODE_SMELL\",\"component\":\"src/target/sample.mjs\",\"line\":12,\"message\":\"Unused local variable x.\"},\"score\":12}]"
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          }
+        },
+        {
+          "nodeId": "ranker",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-16T21:10:08.386Z",
+          "endedAt": "2026-12-16T21:10:08.443Z",
+          "input": "Review queue: [{\"issue\":{\"key\":\"SEED-4\",\"rule\":\"javascript:S2143\",\"severity\":\"BLOCKER\",\"type\":\"VULNERABILITY\",\"component\":\"src/target/sample.mjs\",\"line\":15,\"message\":\"ParseInt without radix parameter.\"},\"score\":45},{\"issue\":{\"key\":\"SEED-6\",\"rule\":\"javascript:S3776\",\"severity\":\"CRITICAL\",\"type\":\"SECURITY_HOTSPOT\",\"component\":\"src/target/sample.mjs\",\"line\":22,\"message\":\"Refactor code to reduce cognitive complexity.\"},\"score\":34},{\"issue\":{\"key\":\"SEED-2\",\"rule\":\"javascript:S112\",\"severity\":\"CRITICAL\",\"type\":\"BUG\",\"component\":\"src/target/sample.mjs\",\"line\":9,\"message\":\"Do not throw generic Error objects, use specialized error classes.\"},\"score\":24},{\"issue\":{\"key\":\"SEED-8\",\"rule\":\"javascript:S1313\",\"severity\":\"MAJOR\",\"type\":\"BUG\",\"component\":\"src/target/sample.mjs\",\"line\":28,\"message\":\"Fix hardcoded credentials or sensitive endpoint.\"},\"score\":23},{\"issue\":{\"key\":\"SEED-1\",\"rule\":\"javascript:S1125\",\"severity\":\"MAJOR\",\"type\":\"CODE_SMELL\",\"component\":\"src/target/sample.mjs\",\"line\":4,\"message\":\"Remove unnecessary boolean literal or comparison.\"},\"score\":13},{\"issue\":{\"key\":\"SEED-3\",\"rule\":\"javascript:S1871\",\"severity\":\"MINOR\",\"type\":\"CODE_SMELL\",\"component\":\"src/target/sample.mjs\",\"line\":12,\"message\":\"Unused local variable x.\"},\"score\":12}]",
+          "output": {
+            "id": "run_401338f9-1dc4-4885-b36c-bafc6f6e4fde",
+            "agentId": "ranker",
+            "sessionId": "session_ce079530-41e3-425e-8c06-b62b5c3a0270",
+            "traceId": "trace_feac5c52-0298-4397-999f-135dbce98f02",
+            "content": "Offline analysis of: Review queue: [{\"issue\":{\"key\":\"SEED-4\",\"rule\":\"javascript:S2143\",\"severity\":\"BLOCKER\",\"type\":\"VULNE. Recommendation: maintain high standards, verify zero regressions.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_401338f9-1dc4-4885-b36c-bafc6f6e4fde",
+          "runtimeTraceId": "trace_feac5c52-0298-4397-999f-135dbce98f02"
+        }
+      ]
+    },
+    "graphFingerprint": "3746d466b4300176c90067cd066e0241782b50faee64b3e240aa63af5bf9bd93"
+  }
+}

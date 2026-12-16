@@ -1,0 +1,20 @@
+{
+  "SEED-4": {
+    "status": "simulated",
+    "fixRes": {
+      "status": "simulated",
+      "exitCode": 0,
+      "stdoutTail": "Simulated successful remediation"
+    },
+    "updatedAt": "2026-12-16T21:10:11.449Z"
+  },
+  "SEED-6": {
+    "status": "simulated",
+    "fixRes": {
+      "status": "simulated",
+      "exitCode": 0,
+      "stdoutTail": "Simulated successful remediation"
+    },
+    "updatedAt": "2026-12-16T21:10:14.454Z"
+  }
+}

@@ -1,0 +1,17 @@
+[2026-12-16T21:10:19.173Z] [INFO] Starting Nightcrew workflow run {"config":{"runDir":"runs/pull-the-plug-2026-12-17","offline":true,"dryRun":true}}
+[2026-12-16T21:10:19.186Z] [INFO] Resuming workflow from checkpoint {"superstep":3,"next":["fix_queue"]}
+[2026-12-16T21:10:19.209Z] [INFO] Issue already done, not repeating {"key":"SEED-4","status":"simulated"}
+[2026-12-16T21:10:19.209Z] [INFO] Issue already done, not repeating {"key":"SEED-6","status":"simulated"}
+[2026-12-16T21:10:19.209Z] [INFO] Starting fix for issue {"key":"SEED-2","rule":"javascript:S112"}
+[2026-12-16T21:10:19.210Z] [INFO] Dry-run or offline mode: simulating fix {"key":"SEED-2"}
+(node:2497) [OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT] Warning: tool calls re-run on resume: no durable tool journal. Set up a tool journal, or move effects after the last workflowInterrupt() call; see https://docs.futureagi.com/docs/omega/orchestration/workflows-execution#pause-inside-a-tool-step
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2026-12-16T21:10:22.214Z] [INFO] Starting fix for issue {"key":"SEED-8","rule":"javascript:S1313"}
+[2026-12-16T21:10:22.214Z] [INFO] Dry-run or offline mode: simulating fix {"key":"SEED-8"}
+[2026-12-16T21:10:25.217Z] [INFO] Starting fix for issue {"key":"SEED-1","rule":"javascript:S1125"}
+[2026-12-16T21:10:25.218Z] [INFO] Dry-run or offline mode: simulating fix {"key":"SEED-1"}
+[2026-12-16T21:10:28.220Z] [INFO] Starting fix for issue {"key":"SEED-3","rule":"javascript:S1871"}
+[2026-12-16T21:10:28.220Z] [INFO] Dry-run or offline mode: simulating fix {"key":"SEED-3"}
+[2026-12-16T21:10:31.306Z] [INFO] Resumed run completed/next node ids {"nextNodeIds":["fix_queue"]}
+[2026-12-16T21:10:31.307Z] [INFO] Workflow run completed {"status":"succeeded","supersteps":8,"workflowRunId":"workflow_run_6f433424-252f-49fe-aa71-fd23385f1acb"}
+[Nightcrew] Completed successfully. Report written to runs/pull-the-plug-2026-12-17/morning-report.md

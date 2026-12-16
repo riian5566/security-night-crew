@@ -1,0 +1,23 @@
+{"ts":"2026-12-16T21:10:08.345Z","level":"info","msg":"Starting Nightcrew workflow run","config":{"runDir":"runs/pull-the-plug-2026-12-17","offline":true,"dryRun":true}}
+{"ts":"2026-12-16T21:10:08.378Z","level":"info","msg":"Scan source and count","source":"seed","count":8}
+{"ts":"2026-12-16T21:10:08.383Z","level":"info","msg":"Ranked counts","queued":6,"skipped":2}
+{"ts":"2026-12-16T21:10:08.448Z","level":"info","msg":"Starting fix for issue","key":"SEED-4","rule":"javascript:S2143"}
+{"ts":"2026-12-16T21:10:08.449Z","level":"info","msg":"Dry-run or offline mode: simulating fix","key":"SEED-4"}
+{"ts":"2026-12-16T21:10:11.450Z","level":"info","msg":"Starting fix for issue","key":"SEED-6","rule":"javascript:S3776"}
+{"ts":"2026-12-16T21:10:11.451Z","level":"info","msg":"Dry-run or offline mode: simulating fix","key":"SEED-6"}
+{"ts":"2026-12-16T21:10:14.455Z","level":"info","msg":"Starting fix for issue","key":"SEED-2","rule":"javascript:S112"}
+{"ts":"2026-12-16T21:10:14.456Z","level":"info","msg":"Dry-run or offline mode: simulating fix","key":"SEED-2"}
+{"ts":"2026-12-16T21:10:19.173Z","level":"info","msg":"Starting Nightcrew workflow run","config":{"runDir":"runs/pull-the-plug-2026-12-17","offline":true,"dryRun":true}}
+{"ts":"2026-12-16T21:10:19.186Z","level":"info","msg":"Resuming workflow from checkpoint","superstep":3,"next":["fix_queue"]}
+{"ts":"2026-12-16T21:10:19.209Z","level":"info","msg":"Issue already done, not repeating","key":"SEED-4","status":"simulated"}
+{"ts":"2026-12-16T21:10:19.209Z","level":"info","msg":"Issue already done, not repeating","key":"SEED-6","status":"simulated"}
+{"ts":"2026-12-16T21:10:19.209Z","level":"info","msg":"Starting fix for issue","key":"SEED-2","rule":"javascript:S112"}
+{"ts":"2026-12-16T21:10:19.210Z","level":"info","msg":"Dry-run or offline mode: simulating fix","key":"SEED-2"}
+{"ts":"2026-12-16T21:10:22.214Z","level":"info","msg":"Starting fix for issue","key":"SEED-8","rule":"javascript:S1313"}
+{"ts":"2026-12-16T21:10:22.214Z","level":"info","msg":"Dry-run or offline mode: simulating fix","key":"SEED-8"}
+{"ts":"2026-12-16T21:10:25.217Z","level":"info","msg":"Starting fix for issue","key":"SEED-1","rule":"javascript:S1125"}
+{"ts":"2026-12-16T21:10:25.218Z","level":"info","msg":"Dry-run or offline mode: simulating fix","key":"SEED-1"}
+{"ts":"2026-12-16T21:10:28.220Z","level":"info","msg":"Starting fix for issue","key":"SEED-3","rule":"javascript:S1871"}
+{"ts":"2026-12-16T21:10:28.220Z","level":"info","msg":"Dry-run or offline mode: simulating fix","key":"SEED-3"}
+{"ts":"2026-12-16T21:10:31.306Z","level":"info","msg":"Resumed run completed/next node ids","nextNodeIds":["fix_queue"]}
+{"ts":"2026-12-16T21:10:31.307Z","level":"info","msg":"Workflow run completed","status":"succeeded","supersteps":8,"workflowRunId":"workflow_run_6f433424-252f-49fe-aa71-fd23385f1acb"}

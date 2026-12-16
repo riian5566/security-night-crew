@@ -2,5 +2,8 @@ node_modules/
 .env
 runs/*
 !runs/.gitkeep
+!runs/pull-the-plug-2026-12-17/
+!runs/pull-the-plug-2026-12-17/**
 *.log
+!runs/pull-the-plug-2026-12-17/*.log
 coverage/
