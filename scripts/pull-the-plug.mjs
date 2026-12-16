@@ -3,15 +3,16 @@
 // and verify it resumes from the Omega checkpoint without repeating
 // finished steps or finished issues.
 //
-// Usage: node scripts/pull-the-plug.mjs [run-name]
-// Default run-name: pull-the-plug-<today>. Evidence (events.jsonl,
-// checkpoints.jsonl, issues-state snapshots, summary.md) lands in runs/<run-name>.
+// Usage: node scripts/pull-the-plug.mjs
+// Run dir is automatically determined as runs/pull-the-plug-<today>.
+// Evidence (events.jsonl, checkpoints.jsonl, issues-state snapshots, summary.md) 
+// lands in runs/pull-the-plug-<today>.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
 const today = new Date().toISOString().slice(0, 10);
-const runName = process.argv[2] || `pull-the-plug-${today}`;
+const runName = `pull-the-plug-${today}`;
 
 if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(runName) || runName.includes('..')) {
   console.error('Invalid run name');

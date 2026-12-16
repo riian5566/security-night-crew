@@ -7,3 +7,4 @@ runs/*
 *.log
 !runs/pull-the-plug-2026-12-17/*.log
 coverage/
+.nightcrew-task.md
