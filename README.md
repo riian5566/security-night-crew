@@ -52,6 +52,7 @@ Night Crew persists per-issue state checkpoints (`issues-state.json`, `checkpoin
 2. Generate a user token in SonarQube Cloud account security settings.
 3. Add `SONAR_TOKEN` as a GitHub repository secret.
 4. Configure `sonar-project.properties` with your project key and organization.
+5. Copy `docs/sonar-workflow.yml` to `.github/workflows/sonar.yml` (kept as a template because the pushing token lacked the `workflow` scope).
 
 ## Limitations
 - Live PR creation requires valid GitHub credentials and open permissions.
