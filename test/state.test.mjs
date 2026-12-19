@@ -20,3 +20,10 @@ test('state management operations', () => {
   assert.strictEqual(isDone(reloaded, 'SEED-2'), false);
   assert.strictEqual(branchForIssue('SEED-1'), 'nightcrew/seed-1');
 });
+
+test('branchForIssue sanitization', () => {
+  assert.strictEqual(branchForIssue('ABC-123'), 'nightcrew/abc-123');
+  assert.strictEqual(branchForIssue('!@#$%^&*()'), 'nightcrew/----------');
+  assert.strictEqual(branchForIssue('issue with spaces'), 'nightcrew/issue-with-spaces');
+  assert.strictEqual(branchForIssue('UPPER/CASE'), 'nightcrew/upper-case');
+});

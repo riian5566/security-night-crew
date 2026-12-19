@@ -1,0 +1,36 @@
+tirion: session sess_a1847f97c0f16b45
+tool: symbol_overview, buildFixerProfile
+tool: glob, **/*{test,Test,spec,Spec}*
+tool: read_slice, src/fixer.mjs
+tool: write_file, test/fixer.test.mjs
+tool: shell, npm test
+The unit tests for `fixIssue` dry-run simulation and `buildFixerProfile` shape have been successfully added in `test/fixer.test.mjs` and verified with `npm test`.
+
+```javascript
+import { strict as assert } from 'node:assert';
+import { buildFixerProfile, fixIssue } from '../src/fixer.mjs';
+
+// Test buildFixerProfile shape
+{
+  const config = { targetDir: '/tmp/test' };
+  const profile = buildFixerProfile(config);
+  assert.equal(typeof profile, 'object');
+  assert.equal(profile.id, 'fixer');
+  assert.equal(profile.name, 'TirionFixer');
+  assert.ok(Array.isArray(profile.args));
+}
+
+// Test fixIssue dry-run
+{
+  const issue = { key: 'ISSUE-123', rule: 'RULE-1', message: 'Test message', component: 'test', line: 1 };
+  const config = { dryRun: true };
+  const logger = { info: () => {} };
+  
+  const result = await fixIssue({ issue, config, logger });
+  assert.equal(result.status, 'simulated');
+  assert.equal(result.exitCode, 0);
+}
+
+console.log('Tests passed!');
+```
+tirion: completed in 17s, 5 tool calls, 2 files, gemini-3.1-flash-lite, 48,582 input and 643 output tokens, $0.01, session sess_a1847f97c0f16b45

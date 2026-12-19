@@ -8,3 +8,6 @@ runs/*
 !runs/pull-the-plug-2026-12-17/*.log
 coverage/
 .nightcrew-task.md
+!runs/2026-12-19-6h/
+!runs/2026-12-19-6h/**
+!runs/2026-12-19-6h/*.log

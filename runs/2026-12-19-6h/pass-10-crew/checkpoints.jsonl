@@ -1,0 +1,9 @@
+{"ts":"2026-12-19T01:00:55.362Z","phase":"after_superstep","superstep":0,"completed":["input"],"next":["scan_issues"]}
+{"ts":"2026-12-19T01:00:56.812Z","phase":"after_superstep","superstep":1,"completed":["input","scan_issues"],"next":["rank_issues"]}
+{"ts":"2026-12-19T01:00:56.817Z","phase":"after_superstep","superstep":2,"completed":["input","scan_issues","rank_issues"],"next":["ranker"]}
+{"ts":"2026-12-19T01:00:58.551Z","phase":"after_superstep","superstep":3,"completed":["input","scan_issues","rank_issues","ranker"],"next":["fix_queue"]}
+{"ts":"2026-12-19T01:00:58.556Z","phase":"after_superstep","superstep":4,"completed":["input","scan_issues","rank_issues","ranker","fix_queue"],"next":["reporter"]}
+{"ts":"2026-12-19T01:01:01.554Z","phase":"after_superstep","superstep":5,"completed":["input","scan_issues","rank_issues","ranker","fix_queue","reporter"],"next":["write_report"]}
+{"ts":"2026-12-19T01:01:01.557Z","phase":"after_superstep","superstep":6,"completed":["input","scan_issues","rank_issues","ranker","fix_queue","reporter","write_report"],"next":["final"]}
+{"ts":"2026-12-19T01:01:01.559Z","phase":"after_superstep","superstep":7,"completed":["input","scan_issues","rank_issues","ranker","fix_queue","reporter","write_report","final"],"next":[]}
+{"ts":"2026-12-19T01:01:01.561Z","phase":"finished","superstep":7,"completed":["input","scan_issues","rank_issues","ranker","fix_queue","reporter","write_report","final"],"next":[]}

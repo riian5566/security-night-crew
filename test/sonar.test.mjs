@@ -31,3 +31,24 @@ test('normalizeIssue and SonarClient searchIssues', async () => {
   assert.ok(fetchedUrl.includes('/api/issues/search?componentKeys=my-proj'));
   assert.ok(fetchedUrl.includes('organization=my-org'));
 });
+
+test('SonarClient error handling', async () => {
+  const fakeFetch = async () => ({
+    ok: false,
+    status: 404,
+    statusText: 'Not Found'
+  });
+
+  const client = new SonarClient({
+    hostUrl: 'https://sonarcloud.io',
+    token: 'token123',
+    projectKey: 'my-proj',
+    organization: 'my-org',
+    fetchImpl: fakeFetch
+  });
+
+  await assert.rejects(
+    async () => await client.searchIssues(),
+    /Sonar API error: 404/
+  );
+});

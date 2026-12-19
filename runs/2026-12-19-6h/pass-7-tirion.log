@@ -1,0 +1,13 @@
+tirion: session sess_03bc1abf32985883
+tool: list_dir, .
+tool: read_slice, README.md
+tool: read_slice, src/config.mjs
+tool: apply_patch, README.md
+tool: shell, npm test
+The `README.md` was updated to correct the default value for `NIGHTCREW_PACE_MS` from `0` to `1000`, matching `src/config.mjs`. All tests passed.
+
+**Summary of changes:**
+- `README.md`: Updated table row for `NIGHTCREW_PACE_MS` to reflect the correct default of `1000` ms.
+
+The workspace is ready.
+tirion: completed in 19s, 5 tool calls, 2 files, gemini-3.1-flash-lite, 74,551 input and 263 output tokens, $0.01, session sess_03bc1abf32985883

@@ -12,4 +12,10 @@ test('config flag and env parsing', () => {
   assert.strictEqual(cfg2.offline, false);
   assert.strictEqual(cfg2.dryRun, false);
   assert.strictEqual(cfg2.runDir, 'runs/custom');
+
+  const cfg3 = loadConfig({ NIGHTCREW_PACE_MS: '500' }, []);
+  assert.strictEqual(cfg3.paceMs, 500);
+
+  const cfg4 = loadConfig({ NIGHTCREW_PACE_MS: 'invalid' }, []);
+  assert.strictEqual(cfg4.paceMs, 1000);
 });

@@ -53,7 +53,7 @@ This starts a crew job, SIGKILLs it mid-fix-queue, restarts it, and checks that 
 | `TIRION_CMD` | Command for Tirion CLI | `tirion` |
 | `NIGHTCREW_MAX_ISSUES` | Max issues to process per run | `10` |
 | `NIGHTCREW_DRY_RUN` | Dry-run mode (`1` or `0`) | `1` (unless --live specified) |
-| `NIGHTCREW_PACE_MS` | Delay between fixing issues (ms) | `0` |
+| `NIGHTCREW_PACE_MS` | Delay between fixing issues (ms) | `1000` |
 
 ## SonarQube Cloud Setup Steps
 1. Create a project on SonarQube Cloud linked to your GitHub repository.

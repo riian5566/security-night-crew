@@ -1,0 +1,368 @@
+{
+  "workflowRunId": "workflow_run_989f6dc6-eccd-4996-b031-1a88b9059a83",
+  "checkpoint": {
+    "id": "workflow_checkpoint_2506979f-4a0d-4f9d-81f3-13b51a564d6c",
+    "phase": "finished",
+    "superstep": 7,
+    "createdAt": "2026-12-18T21:01:01.977Z",
+    "completedNodeIds": [
+      "input",
+      "scan_issues",
+      "rank_issues",
+      "ranker",
+      "fix_queue",
+      "reporter",
+      "write_report",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scan_issues",
+      "rank_issues",
+      "ranker",
+      "fix_queue",
+      "reporter",
+      "write_report",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-scan-issues",
+      "scan-issues-rank-issues",
+      "rank-issues-ranker",
+      "ranker-fix-queue",
+      "fix-queue-reporter",
+      "reporter-write-report",
+      "write-report-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "date": "2026-12-18",
+        "runDir": "runs/2026-12-19-6h/pass-3-crew"
+      },
+      "nodes": {
+        "input": {
+          "date": "2026-12-18",
+          "runDir": "runs/2026-12-19-6h/pass-3-crew"
+        },
+        "scan_issues": {
+          "id": "tool_call_4a43b16d-b440-452f-9783-6f9443c7643e",
+          "name": "scan_issues",
+          "ok": true,
+          "content": {
+            "count": 0,
+            "source": "sonar",
+            "issuesJson": "[]"
+          },
+          "metadata": {
+            "durationMs": 1172
+          }
+        },
+        "rank_issues": {
+          "id": "tool_call_3d3d4635-26f8-4f9d-9aec-ad451fcce50f",
+          "name": "rank_issues",
+          "ok": true,
+          "content": {
+            "queued": 0,
+            "skipped": 0,
+            "queueJson": "[]"
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        },
+        "ranker": {
+          "id": "run_a590e908-ec60-487c-aab6-050d362ec18d",
+          "agentId": "ranker",
+          "sessionId": "session_b0f47117-f4eb-4835-b182-d4c1784c3af5",
+          "traceId": "trace_5adf7c13-e24d-418d-a157-e5ad22a65e4f",
+          "content": "The issue queue is empty; no security review required.",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "fix_queue": {
+          "id": "tool_call_3f825c30-811c-4d11-9c52-6aea098a5da6",
+          "name": "fix_queue",
+          "ok": true,
+          "content": {
+            "resultsJson": "[]",
+            "fixed": 0,
+            "needsHuman": 0
+          },
+          "metadata": {
+            "durationMs": 2
+          }
+        },
+        "reporter": {
+          "id": "run_dc3491e1-97d9-409d-83cf-96ae66859fed",
+          "agentId": "reporter",
+          "sessionId": "session_f18d6cc7-a6e7-4673-8db4-a1ca99342cc1",
+          "traceId": "trace_955e1fcc-04db-4166-95aa-85ba509c4421",
+          "content": "### Executive Summary: Review of Fix Results\n\n**Status:** No Results Found\n**Date:** October 26, 2023\n\n#### Overview\nA comprehensive review of the provided fix results (data input: `[]`) indicates that no specific fixes, patches, or modifications were recorded or processed for this review cycle. \n\n#### Findings\n*   **Empty Dataset:** The input provided contains no actionable items or resolved issues.\n*   **Performance/Status:** As there are no documented fixes, it is impossible to evaluate the success, regression, or impact of any technical changes.\n\n#### Recommendations\n*   **Verification of Input:** Please ensure that the data pipeline or extraction process is correctly exporting the intended fix logs. \n*   **Documentation:** If no fixes were scheduled or completed during this period, please confirm if this is an expected outcome (e.g., a \"maintenance-free\" or \"pending\" cycle).\n*   **Resubmission:** Once the relevant logs or metadata are available, please resubmit the data for a detailed technical audit. \n\n**Conclusion:** \nWithout data to analyze, no assessment of software stability, bug resolution efficacy, or progress can be performed at this time.",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "write_report": {
+          "id": "tool_call_7d8c01bd-d63d-4710-86b7-451b6d3ab8e5",
+          "name": "write_report",
+          "ok": true,
+          "content": {
+            "reportPath": "runs/2026-12-19-6h/pass-3-crew/morning-report.md"
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        },
+        "final": {
+          "reportPath": "runs/2026-12-19-6h/pass-3-crew/morning-report.md"
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-18T21:00:56.867Z",
+          "endedAt": "2026-12-18T21:00:56.871Z",
+          "input": {
+            "date": "2026-12-18",
+            "runDir": "runs/2026-12-19-6h/pass-3-crew"
+          },
+          "output": {
+            "date": "2026-12-18",
+            "runDir": "runs/2026-12-19-6h/pass-3-crew"
+          }
+        },
+        {
+          "nodeId": "scan_issues",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-18T21:00:56.875Z",
+          "endedAt": "2026-12-18T21:00:58.052Z",
+          "input": {
+            "date": "2026-12-18",
+            "runDir": "runs/2026-12-19-6h/pass-3-crew"
+          },
+          "output": {
+            "id": "tool_call_4a43b16d-b440-452f-9783-6f9443c7643e",
+            "name": "scan_issues",
+            "ok": true,
+            "content": {
+              "count": 0,
+              "source": "sonar",
+              "issuesJson": "[]"
+            },
+            "metadata": {
+              "durationMs": 1172
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_4a43b16d-b440-452f-9783-6f9443c7643e",
+            "name": "scan_issues",
+            "ok": true,
+            "content": {
+              "count": 0,
+              "source": "sonar",
+              "issuesJson": "[]"
+            },
+            "metadata": {
+              "durationMs": 1172
+            }
+          }
+        },
+        {
+          "nodeId": "rank_issues",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-18T21:00:58.053Z",
+          "endedAt": "2026-12-18T21:00:58.055Z",
+          "input": {
+            "id": "tool_call_4a43b16d-b440-452f-9783-6f9443c7643e",
+            "name": "scan_issues",
+            "ok": true,
+            "content": {
+              "count": 0,
+              "source": "sonar",
+              "issuesJson": "[]"
+            },
+            "metadata": {
+              "durationMs": 1172
+            }
+          },
+          "output": {
+            "id": "tool_call_3d3d4635-26f8-4f9d-9aec-ad451fcce50f",
+            "name": "rank_issues",
+            "ok": true,
+            "content": {
+              "queued": 0,
+              "skipped": 0,
+              "queueJson": "[]"
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_3d3d4635-26f8-4f9d-9aec-ad451fcce50f",
+            "name": "rank_issues",
+            "ok": true,
+            "content": {
+              "queued": 0,
+              "skipped": 0,
+              "queueJson": "[]"
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          }
+        },
+        {
+          "nodeId": "ranker",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-18T21:00:58.058Z",
+          "endedAt": "2026-12-18T21:00:59.707Z",
+          "input": "Review queue: []",
+          "output": {
+            "id": "run_a590e908-ec60-487c-aab6-050d362ec18d",
+            "agentId": "ranker",
+            "sessionId": "session_b0f47117-f4eb-4835-b182-d4c1784c3af5",
+            "traceId": "trace_5adf7c13-e24d-418d-a157-e5ad22a65e4f",
+            "content": "The issue queue is empty; no security review required.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_a590e908-ec60-487c-aab6-050d362ec18d",
+          "runtimeTraceId": "trace_5adf7c13-e24d-418d-a157-e5ad22a65e4f"
+        },
+        {
+          "nodeId": "fix_queue",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-18T21:00:59.710Z",
+          "endedAt": "2026-12-18T21:00:59.712Z",
+          "input": {
+            "id": "run_a590e908-ec60-487c-aab6-050d362ec18d",
+            "agentId": "ranker",
+            "sessionId": "session_b0f47117-f4eb-4835-b182-d4c1784c3af5",
+            "traceId": "trace_5adf7c13-e24d-418d-a157-e5ad22a65e4f",
+            "content": "The issue queue is empty; no security review required.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "output": {
+            "id": "tool_call_3f825c30-811c-4d11-9c52-6aea098a5da6",
+            "name": "fix_queue",
+            "ok": true,
+            "content": {
+              "resultsJson": "[]",
+              "fixed": 0,
+              "needsHuman": 0
+            },
+            "metadata": {
+              "durationMs": 2
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_3f825c30-811c-4d11-9c52-6aea098a5da6",
+            "name": "fix_queue",
+            "ok": true,
+            "content": {
+              "resultsJson": "[]",
+              "fixed": 0,
+              "needsHuman": 0
+            },
+            "metadata": {
+              "durationMs": 2
+            }
+          }
+        },
+        {
+          "nodeId": "reporter",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-18T21:00:59.714Z",
+          "endedAt": "2026-12-18T21:01:01.969Z",
+          "input": "Review results: []",
+          "output": {
+            "id": "run_dc3491e1-97d9-409d-83cf-96ae66859fed",
+            "agentId": "reporter",
+            "sessionId": "session_f18d6cc7-a6e7-4673-8db4-a1ca99342cc1",
+            "traceId": "trace_955e1fcc-04db-4166-95aa-85ba509c4421",
+            "content": "### Executive Summary: Review of Fix Results\n\n**Status:** No Results Found\n**Date:** October 26, 2023\n\n#### Overview\nA comprehensive review of the provided fix results (data input: `[]`) indicates that no specific fixes, patches, or modifications were recorded or processed for this review cycle. \n\n#### Findings\n*   **Empty Dataset:** The input provided contains no actionable items or resolved issues.\n*   **Performance/Status:** As there are no documented fixes, it is impossible to evaluate the success, regression, or impact of any technical changes.\n\n#### Recommendations\n*   **Verification of Input:** Please ensure that the data pipeline or extraction process is correctly exporting the intended fix logs. \n*   **Documentation:** If no fixes were scheduled or completed during this period, please confirm if this is an expected outcome (e.g., a \"maintenance-free\" or \"pending\" cycle).\n*   **Resubmission:** Once the relevant logs or metadata are available, please resubmit the data for a detailed technical audit. \n\n**Conclusion:** \nWithout data to analyze, no assessment of software stability, bug resolution efficacy, or progress can be performed at this time.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_dc3491e1-97d9-409d-83cf-96ae66859fed",
+          "runtimeTraceId": "trace_955e1fcc-04db-4166-95aa-85ba509c4421"
+        },
+        {
+          "nodeId": "write_report",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-18T21:01:01.971Z",
+          "endedAt": "2026-12-18T21:01:01.973Z",
+          "input": {
+            "id": "run_dc3491e1-97d9-409d-83cf-96ae66859fed",
+            "agentId": "reporter",
+            "sessionId": "session_f18d6cc7-a6e7-4673-8db4-a1ca99342cc1",
+            "traceId": "trace_955e1fcc-04db-4166-95aa-85ba509c4421",
+            "content": "### Executive Summary: Review of Fix Results\n\n**Status:** No Results Found\n**Date:** October 26, 2023\n\n#### Overview\nA comprehensive review of the provided fix results (data input: `[]`) indicates that no specific fixes, patches, or modifications were recorded or processed for this review cycle. \n\n#### Findings\n*   **Empty Dataset:** The input provided contains no actionable items or resolved issues.\n*   **Performance/Status:** As there are no documented fixes, it is impossible to evaluate the success, regression, or impact of any technical changes.\n\n#### Recommendations\n*   **Verification of Input:** Please ensure that the data pipeline or extraction process is correctly exporting the intended fix logs. \n*   **Documentation:** If no fixes were scheduled or completed during this period, please confirm if this is an expected outcome (e.g., a \"maintenance-free\" or \"pending\" cycle).\n*   **Resubmission:** Once the relevant logs or metadata are available, please resubmit the data for a detailed technical audit. \n\n**Conclusion:** \nWithout data to analyze, no assessment of software stability, bug resolution efficacy, or progress can be performed at this time.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "output": {
+            "id": "tool_call_7d8c01bd-d63d-4710-86b7-451b6d3ab8e5",
+            "name": "write_report",
+            "ok": true,
+            "content": {
+              "reportPath": "runs/2026-12-19-6h/pass-3-crew/morning-report.md"
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_7d8c01bd-d63d-4710-86b7-451b6d3ab8e5",
+            "name": "write_report",
+            "ok": true,
+            "content": {
+              "reportPath": "runs/2026-12-19-6h/pass-3-crew/morning-report.md"
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 7,
+          "startedAt": "2026-12-18T21:01:01.975Z",
+          "endedAt": "2026-12-18T21:01:01.975Z",
+          "input": {
+            "reportPath": "runs/2026-12-19-6h/pass-3-crew/morning-report.md"
+          },
+          "output": {
+            "reportPath": "runs/2026-12-19-6h/pass-3-crew/morning-report.md"
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "3746d466b4300176c90067cd066e0241782b50faee64b3e240aa63af5bf9bd93"
+  }
+}

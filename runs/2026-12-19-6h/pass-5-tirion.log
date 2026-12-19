@@ -1,0 +1,37 @@
+tirion: session sess_09cd5ed10fef8fdc
+tool: list_dir, test
+tool: read_slice, test/sonar.test.mjs
+tool: apply_patch, test/sonar.test.mjs
+tool: shell, npm test
+tool: shell, npm test, failed: exit 1
+tool: apply_patch, test/sonar.test.mjs
+tool: shell, npm test
+The unit test for `SonarClient` error handling has been added to `test/sonar.test.mjs` and verified with `npm test`.
+
+The test mocks `fetch` to return a 404 status and asserts that the `searchIssues` method rejects with the expected error message format.
+
+```javascript
+test('SonarClient error handling', async () => {
+  const fakeFetch = async () => ({
+    ok: false,
+    status: 404,
+    statusText: 'Not Found'
+  });
+
+  const client = new SonarClient({
+    hostUrl: 'https://sonarcloud.io',
+    token: 'token123',
+    projectKey: 'my-proj',
+    organization: 'my-org',
+    fetchImpl: fakeFetch
+  });
+
+  await assert.rejects(
+    async () => await client.searchIssues(),
+    /Sonar API error: 404/
+  );
+});
+```
+
+All tests passed successfully. No changes were made to `src/`.
+tirion: completed in 58s, 6 tool calls, 1 file, gemini-3.1-flash-lite, 84,241 input and 736 output tokens, $0.01, session sess_09cd5ed10fef8fdc

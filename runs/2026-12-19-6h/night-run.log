@@ -1,0 +1,456 @@
+[2026-12-18T19:46:04Z] night-run start/resume start_epoch=1797623164 passes_done=0 pid=1986
+[2026-12-18T19:46:04Z] === pass 1 elapsed=0s ===
+gemini-proxy already running on 127.0.0.1:18787
+gemini-proxy already running on 127.0.0.1:1234
+sonar-proxy already running on 127.0.0.1:18788
+[2026-12-18T19:46:06Z] sonar gate: {"projectStatus":{"status":"OK","conditions":[{"status":"OK","metricKey":"new_reliability_rating","comparator":"GT","periodIndex":1,"errorThreshold":"1","actualValue":"1"},{"status":"OK","metricKey":"
+[2026-12-18T19:46:07Z] npm audit exit=1 (registry policy may block; recorded honestly)
+[2026-12-18T19:46:10.148Z] [INFO] Starting Nightcrew workflow run {"config":{"runDir":"runs/2026-12-19-6h/pass-1-crew","offline":false,"dryRun":true}}
+(node:2043) [OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT] Warning: tool calls re-run on resume: no durable tool journal. Set up a tool journal, or move effects after the last workflowInterrupt() call; see https://docs.futureagi.com/docs/omega/orchestration/workflows-execution#pause-inside-a-tool-step
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2026-12-18T19:46:11.422Z] [INFO] Scan source and count {"source":"sonar","count":0}
+[2026-12-18T19:46:11.425Z] [INFO] Ranked counts {"queued":0,"skipped":0}
+[2026-12-18T19:46:21.539Z] [INFO] Workflow run completed {"status":"succeeded","supersteps":8,"workflowRunId":"workflow_run_219cabf4-344c-4a6b-9a84-7de208371af3"}
+[Nightcrew] Completed successfully. Report written to runs/2026-12-19-6h/pass-1-crew/morning-report.md
+[2026-12-18T19:46:21Z] crew pass 1 exit=0
+[2026-12-18T19:46:21Z] tirion chore: Add unit tests in test/fixer.test.mjs covering fixIssue dry-run simulation and buildFixerProfile shape. Do not change src/. Run npm test.
+[2026-12-18T19:46:41Z] tirion exit=0
+
+> security-night-crew@0.1.0 test
+> node --test test/*.test.mjs
+
+✔ config flag and env parsing (1.577565ms)
+Tests passed!
+✔ test/fixer.test.mjs (4054.904966ms)
+✔ gatekeeper evaluation matrix with strict null handling (1.263164ms)
+✔ ranks issues by type and severity with stable sort and filters (1.452378ms)
+✔ report builder generates proper markdown and writes file (2.186779ms)
+✔ normalizeIssue and SonarClient searchIssues (2.109884ms)
+✔ state management operations (3.551094ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4073.824393
+[2026-12-18T19:46:46Z] tests PASS after chore 1; diff: 
+[2026-12-18T19:46:46Z] pacing sleep 2958s
+[2026-12-18T20:30:36Z] watchdog: wrapper not running (VM restart), DONE absent, proxies restarted, relaunching wrapper
+[2026-12-18T20:30:36Z] night-run start/resume start_epoch=1797623164 passes_done=1 pid=1846
+[2026-12-18T20:30:36Z] === pass 2 elapsed=2672s ===
+gemini-proxy already running on 127.0.0.1:18787
+gemini-proxy already running on 127.0.0.1:1234
+sonar-proxy already running on 127.0.0.1:18788
+[2026-12-18T20:30:39Z] sonar gate: {"projectStatus":{"status":"OK","conditions":[{"status":"OK","metricKey":"new_reliability_rating","comparator":"GT","periodIndex":1,"errorThreshold":"1","actualValue":"1"},{"status":"OK","metricKey":"
+[2026-12-18T20:30:41Z] npm audit exit=1 (registry policy may block; recorded honestly)
+[2026-12-18T20:30:48.283Z] [INFO] Starting Nightcrew workflow run {"config":{"runDir":"runs/2026-12-19-6h/pass-2-crew","offline":false,"dryRun":true}}
+(node:1901) [OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT] Warning: tool calls re-run on resume: no durable tool journal. Set up a tool journal, or move effects after the last workflowInterrupt() call; see https://docs.futureagi.com/docs/omega/orchestration/workflows-execution#pause-inside-a-tool-step
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2026-12-18T20:30:50.316Z] [INFO] Scan source and count {"source":"sonar","count":0}
+[2026-12-18T20:30:50.320Z] [INFO] Ranked counts {"queued":0,"skipped":0}
+[2026-12-18T20:30:56.577Z] [INFO] Workflow run completed {"status":"succeeded","supersteps":8,"workflowRunId":"workflow_run_8b642569-5448-42f3-8423-36bfe76b689f"}
+[Nightcrew] Completed successfully. Report written to runs/2026-12-19-6h/pass-2-crew/morning-report.md
+[2026-12-18T20:30:56Z] crew pass 2 exit=0
+[2026-12-18T20:30:56Z] tirion chore: Add unit tests in test/log.test.mjs covering createLogger and heartbeat file output in a temp dir. Do not change src/. Run npm test.
+[2026-12-18T20:32:32Z] tirion exit=0
+
+> security-night-crew@0.1.0 test
+> node --test test/*.test.mjs
+
+✔ config flag and env parsing (2.698299ms)
+Tests passed!
+✔ test/fixer.test.mjs (5581.266273ms)
+✔ gatekeeper evaluation matrix with strict null handling (1.545609ms)
+[2026-12-18T20:32:33.673Z] [INFO] test message {"key":"value"}
+✔ createLogger logs to events.jsonl (4.726093ms)
+✔ heartbeat writes heartbeat.json (2.068494ms)
+✔ ranks issues by type and severity with stable sort and filters (2.531249ms)
+✔ report builder generates proper markdown and writes file (4.009388ms)
+✔ normalizeIssue and SonarClient searchIssues (2.449697ms)
+✔ state management operations (3.681055ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5610.229703
+[2026-12-18T20:32:38Z] tests PASS after chore 2; diff: 
+[2026-12-18T20:32:38Z] pacing sleep 3206s
+[2026-12-18T21:00:45Z] watchdog: wrapper not running, DONE absent, proxies restarted, relaunching wrapper
+[2026-12-18T21:00:45Z] night-run start/resume start_epoch=1797623164 passes_done=2 pid=1879
+[2026-12-18T21:00:45Z] === pass 3 elapsed=4481s ===
+gemini-proxy already running on 127.0.0.1:18787
+gemini-proxy already running on 127.0.0.1:1234
+sonar-proxy already running on 127.0.0.1:18788
+[2026-12-18T21:00:47Z] sonar gate: {"projectStatus":{"status":"OK","conditions":[{"status":"OK","metricKey":"new_reliability_rating","comparator":"GT","periodIndex":1,"errorThreshold":"1","actualValue":"1"},{"status":"OK","metricKey":"
+[2026-12-18T21:00:50Z] npm audit exit=1 (registry policy may block; recorded honestly)
+[2026-12-18T21:00:56.842Z] [INFO] Starting Nightcrew workflow run {"config":{"runDir":"runs/2026-12-19-6h/pass-3-crew","offline":false,"dryRun":true}}
+(node:1937) [OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT] Warning: tool calls re-run on resume: no durable tool journal. Set up a tool journal, or move effects after the last workflowInterrupt() call; see https://docs.futureagi.com/docs/omega/orchestration/workflows-execution#pause-inside-a-tool-step
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2026-12-18T21:00:58.051Z] [INFO] Scan source and count {"source":"sonar","count":0}
+[2026-12-18T21:00:58.054Z] [INFO] Ranked counts {"queued":0,"skipped":0}
+[2026-12-18T21:01:01.979Z] [INFO] Workflow run completed {"status":"succeeded","supersteps":8,"workflowRunId":"workflow_run_989f6dc6-eccd-4996-b031-1a88b9059a83"}
+[Nightcrew] Completed successfully. Report written to runs/2026-12-19-6h/pass-3-crew/morning-report.md
+[2026-12-18T21:01:02Z] crew pass 3 exit=0
+[2026-12-18T21:01:02Z] tirion chore: Add unit tests in test/config.test.mjs for --max-issues, --run-dir and NIGHTCREW_PACE_MS parsing. Do not change src/. Run npm test.
+[2026-12-18T21:02:33Z] tirion exit=0
+
+> security-night-crew@0.1.0 test
+> node --test test/*.test.mjs
+
+✔ config flag and env parsing (2.769532ms)
+Tests passed!
+✔ test/fixer.test.mjs (4391.699682ms)
+✔ gatekeeper evaluation matrix with strict null handling (3.380277ms)
+[2026-12-18T21:02:35.019Z] [INFO] test message {"key":"value"}
+✔ createLogger logs to events.jsonl (4.716792ms)
+✔ heartbeat writes heartbeat.json (1.846308ms)
+✔ ranks issues by type and severity with stable sort and filters (1.765247ms)
+✔ report builder generates proper markdown and writes file (56.230049ms)
+✔ normalizeIssue and SonarClient searchIssues (2.345316ms)
+✔ state management operations (5.964742ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4419.397417
+[2026-12-18T21:02:38Z] tests PASS after chore 3; diff:  1 file changed, 6 insertions(+)
+[2026-12-18T21:02:38Z] pacing sleep 4406s
+[2026-12-18T21:30:54Z] watchdog: wrapper not running, DONE absent, proxies restarted, relaunching wrapper
+[2026-12-18T21:30:54Z] night-run start/resume start_epoch=1797623164 passes_done=3 pid=1858
+[2026-12-18T21:30:54Z] === pass 4 elapsed=6290s ===
+gemini-proxy already running on 127.0.0.1:18787
+gemini-proxy already running on 127.0.0.1:1234
+sonar-proxy already running on 127.0.0.1:18788
+[2026-12-18T21:30:58Z] sonar gate: {"projectStatus":{"status":"OK","conditions":[{"status":"OK","metricKey":"new_reliability_rating","comparator":"GT","periodIndex":1,"errorThreshold":"1","actualValue":"1"},{"status":"OK","metricKey":"
+[2026-12-18T21:31:00Z] npm audit exit=1 (registry policy may block; recorded honestly)
+[2026-12-18T21:31:07.342Z] [INFO] Starting Nightcrew workflow run {"config":{"runDir":"runs/2026-12-19-6h/pass-4-crew","offline":false,"dryRun":true}}
+(node:1934) [OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT] Warning: tool calls re-run on resume: no durable tool journal. Set up a tool journal, or move effects after the last workflowInterrupt() call; see https://docs.futureagi.com/docs/omega/orchestration/workflows-execution#pause-inside-a-tool-step
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2026-12-18T21:31:08.920Z] [INFO] Scan source and count {"source":"sonar","count":0}
+[2026-12-18T21:31:08.924Z] [INFO] Ranked counts {"queued":0,"skipped":0}
+[2026-12-18T21:31:12.709Z] [INFO] Workflow run completed {"status":"succeeded","supersteps":8,"workflowRunId":"workflow_run_8c0d1242-37c8-437f-9fa2-0c6b14e2592a"}
+[Nightcrew] Completed successfully. Report written to runs/2026-12-19-6h/pass-4-crew/morning-report.md
+[2026-12-18T21:31:12Z] crew pass 4 exit=0
+[2026-12-18T21:31:12Z] tirion chore: Write docs/runbook.md documenting the 6-hour unattended run: proxies, pacing, checkpoint resume, watchdog, morning report. Docs only. Run npm test.
+[2026-12-18T21:32:37Z] tirion exit=0
+
+> security-night-crew@0.1.0 test
+> node --test test/*.test.mjs
+
+✔ config flag and env parsing (2.350344ms)
+Tests passed!
+✔ test/fixer.test.mjs (5418.885589ms)
+✔ gatekeeper evaluation matrix with strict null handling (1.94753ms)
+[2026-12-18T21:32:38.945Z] [INFO] test message {"key":"value"}
+✔ createLogger logs to events.jsonl (3.992145ms)
+✔ heartbeat writes heartbeat.json (0.977315ms)
+✔ ranks issues by type and severity with stable sort and filters (1.66754ms)
+✔ report builder generates proper markdown and writes file (3.251705ms)
+✔ normalizeIssue and SonarClient searchIssues (2.586989ms)
+✔ state management operations (4.249922ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5444.245129
+[2026-12-18T21:32:43Z] tests PASS after chore 4; diff:  1 file changed, 6 insertions(+)
+[2026-12-18T21:32:43Z] pacing sleep 5601s
+[2026-12-18T22:00:34Z] watchdog: wrapper not running, DONE absent, passes_done=4; restarting proxies + wrapper
+gemini-proxy up on 127.0.0.1:18787 (pid 1797)
+gemini-proxy up on 127.0.0.1:1234 (pid 1812)
+sonar-proxy up on 127.0.0.1:18788
+[2026-12-18T22:00:39Z] night-run start/resume start_epoch=1797623164 passes_done=4 pid=1843
+[2026-12-18T22:00:39Z] === pass 5 elapsed=8075s ===
+gemini-proxy already running on 127.0.0.1:18787
+gemini-proxy already running on 127.0.0.1:1234
+sonar-proxy already running on 127.0.0.1:18788
+[2026-12-18T22:00:41Z] sonar gate: {"projectStatus":{"status":"OK","conditions":[{"status":"OK","metricKey":"new_reliability_rating","comparator":"GT","periodIndex":1,"errorThreshold":"1","actualValue":"1"},{"status":"OK","metricKey":"
+[2026-12-18T22:00:43Z] npm audit exit=1 (registry policy may block; recorded honestly)
+[2026-12-18T22:00:50.552Z] [INFO] Starting Nightcrew workflow run {"config":{"runDir":"runs/2026-12-19-6h/pass-5-crew","offline":false,"dryRun":true}}
+(node:1900) [OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT] Warning: tool calls re-run on resume: no durable tool journal. Set up a tool journal, or move effects after the last workflowInterrupt() call; see https://docs.futureagi.com/docs/omega/orchestration/workflows-execution#pause-inside-a-tool-step
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2026-12-18T22:00:52.193Z] [INFO] Scan source and count {"source":"sonar","count":0}
+[2026-12-18T22:00:52.196Z] [INFO] Ranked counts {"queued":0,"skipped":0}
+[2026-12-18T22:00:58.163Z] [INFO] Workflow run completed {"status":"succeeded","supersteps":8,"workflowRunId":"workflow_run_9a0a8819-e728-4de4-922b-a936cdf88714"}
+[Nightcrew] Completed successfully. Report written to runs/2026-12-19-6h/pass-5-crew/morning-report.md
+[2026-12-18T22:00:58Z] crew pass 5 exit=0
+[2026-12-18T22:00:58Z] tirion chore: Add unit tests in test/sonar.test.mjs for SonarClient error handling with a stubbed fetch. Do not change src/. Run npm test.
+[2026-12-18T22:02:45Z] tirion exit=0
+
+> security-night-crew@0.1.0 test
+> node --test test/*.test.mjs
+
+✔ config flag and env parsing (1.991724ms)
+Tests passed!
+✔ test/fixer.test.mjs (4150.420297ms)
+✔ gatekeeper evaluation matrix with strict null handling (1.475221ms)
+[2026-12-18T22:02:46.384Z] [INFO] test message {"key":"value"}
+✔ createLogger logs to events.jsonl (54.748422ms)
+✔ heartbeat writes heartbeat.json (6.42008ms)
+✔ ranks issues by type and severity with stable sort and filters (17.468263ms)
+✔ report builder generates proper markdown and writes file (5.07909ms)
+✔ normalizeIssue and SonarClient searchIssues (3.091853ms)
+✔ SonarClient error handling (1.080158ms)
+✔ state management operations (3.535858ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4175.784121
+[2026-12-18T22:02:49Z] tests PASS after chore 5; diff:  2 files changed, 27 insertions(+)
+[2026-12-18T22:02:50Z] pacing sleep 6795s
+[2026-12-18T22:31:26Z] watchdog: wrapper not running, DONE absent, passes_done=5; restarting proxies + wrapper
+gemini-proxy up on 127.0.0.1:18787 (pid 3520)
+gemini-proxy up on 127.0.0.1:1234 (pid 3535)
+sonar-proxy up on 127.0.0.1:18788
+[2026-12-18T22:31:27Z] night-run start/resume start_epoch=1797623164 passes_done=5 pid=3560
+[2026-12-18T22:31:27Z] === pass 6 elapsed=9923s ===
+gemini-proxy already running on 127.0.0.1:18787
+gemini-proxy already running on 127.0.0.1:1234
+sonar-proxy already running on 127.0.0.1:18788
+[2026-12-18T22:31:30Z] sonar gate: {"projectStatus":{"status":"OK","conditions":[{"status":"OK","metricKey":"new_reliability_rating","comparator":"GT","periodIndex":1,"errorThreshold":"1","actualValue":"1"},{"status":"OK","metricKey":"
+[2026-12-18T22:31:32Z] npm audit exit=1 (registry policy may block; recorded honestly)
+[2026-12-18T22:31:39.631Z] [INFO] Starting Nightcrew workflow run {"config":{"runDir":"runs/2026-12-19-6h/pass-6-crew","offline":false,"dryRun":true}}
+(node:3616) [OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT] Warning: tool calls re-run on resume: no durable tool journal. Set up a tool journal, or move effects after the last workflowInterrupt() call; see https://docs.futureagi.com/docs/omega/orchestration/workflows-execution#pause-inside-a-tool-step
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2026-12-18T22:31:41.139Z] [INFO] Scan source and count {"source":"sonar","count":0}
+[2026-12-18T22:31:41.143Z] [INFO] Ranked counts {"queued":0,"skipped":0}
+[2026-12-18T22:31:46.055Z] [INFO] Workflow run completed {"status":"succeeded","supersteps":8,"workflowRunId":"workflow_run_66f6f201-b8ba-4312-be33-acde36e0009e"}
+[Nightcrew] Completed successfully. Report written to runs/2026-12-19-6h/pass-6-crew/morning-report.md
+[2026-12-18T22:31:46Z] crew pass 6 exit=0
+[2026-12-18T22:31:46Z] tirion chore: Add unit tests in test/report.test.mjs for morning report with needs-human results and empty queue. Do not change src/. Run npm test.
+[2026-12-18T22:32:45Z] tirion exit=0
+
+> security-night-crew@0.1.0 test
+> node --test test/*.test.mjs
+
+✔ config flag and env parsing (2.075525ms)
+Tests passed!
+✔ test/fixer.test.mjs (3914.63971ms)
+✔ gatekeeper evaluation matrix with strict null handling (2.057878ms)
+[2026-12-18T22:32:46.738Z] [INFO] test message {"key":"value"}
+✔ createLogger logs to events.jsonl (5.873576ms)
+✔ heartbeat writes heartbeat.json (1.651629ms)
+✔ ranks issues by type and severity with stable sort and filters (59.728923ms)
+✔ report builder generates proper markdown and writes file (3.248516ms)
+✔ report handles needs-human results and empty queue (1.334472ms)
+✔ normalizeIssue and SonarClient searchIssues (3.805641ms)
+✔ SonarClient error handling (1.678189ms)
+✔ state management operations (3.379963ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3941.979372
+[2026-12-18T22:32:50Z] tests PASS after chore 6; diff:  3 files changed, 44 insertions(+)
+[2026-12-18T22:32:50Z] pacing sleep 7994s
+[2026-12-18T23:30:39Z] watchdog: wrapper not running, DONE absent, passes_done=6; restarting proxies + wrapper
+gemini-proxy up on 127.0.0.1:18787 (pid 1803)
+gemini-proxy up on 127.0.0.1:1234 (pid 1818)
+sonar-proxy up on 127.0.0.1:18788
+[2026-12-18T23:30:40Z] night-run start/resume start_epoch=1797623164 passes_done=6 pid=1843
+[2026-12-18T23:30:40Z] === pass 7 elapsed=13476s ===
+gemini-proxy already running on 127.0.0.1:18787
+gemini-proxy already running on 127.0.0.1:1234
+sonar-proxy already running on 127.0.0.1:18788
+[2026-12-18T23:30:43Z] sonar gate: {"projectStatus":{"status":"OK","conditions":[{"status":"OK","metricKey":"new_reliability_rating","comparator":"GT","periodIndex":1,"errorThreshold":"1","actualValue":"1"},{"status":"OK","metricKey":"
+[2026-12-18T23:30:45Z] npm audit exit=1 (registry policy may block; recorded honestly)
+[2026-12-18T23:30:52.672Z] [INFO] Starting Nightcrew workflow run {"config":{"runDir":"runs/2026-12-19-6h/pass-7-crew","offline":false,"dryRun":true}}
+(node:1906) [OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT] Warning: tool calls re-run on resume: no durable tool journal. Set up a tool journal, or move effects after the last workflowInterrupt() call; see https://docs.futureagi.com/docs/omega/orchestration/workflows-execution#pause-inside-a-tool-step
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2026-12-18T23:30:54.424Z] [INFO] Scan source and count {"source":"sonar","count":0}
+[2026-12-18T23:30:54.428Z] [INFO] Ranked counts {"queued":0,"skipped":0}
+[2026-12-18T23:30:58.425Z] [INFO] Workflow run completed {"status":"succeeded","supersteps":8,"workflowRunId":"workflow_run_c6d97285-5bfa-4d0b-b578-fbc1da4a2287"}
+[Nightcrew] Completed successfully. Report written to runs/2026-12-19-6h/pass-7-crew/morning-report.md
+[2026-12-18T23:30:58Z] crew pass 7 exit=0
+[2026-12-18T23:30:58Z] tirion chore: Review README.md for accuracy against src/config.mjs defaults and fix any drift. Docs only. Run npm test.
+[2026-12-18T23:31:21Z] tirion exit=0
+
+> security-night-crew@0.1.0 test
+> node --test test/*.test.mjs
+
+✔ config flag and env parsing (2.280018ms)
+Tests passed!
+✔ test/fixer.test.mjs (6206.168375ms)
+✔ gatekeeper evaluation matrix with strict null handling (2.448751ms)
+[2026-12-18T23:31:22.744Z] [INFO] test message {"key":"value"}
+✔ createLogger logs to events.jsonl (6.587796ms)
+✔ heartbeat writes heartbeat.json (2.315802ms)
+✔ ranks issues by type and severity with stable sort and filters (3.230032ms)
+✔ report builder generates proper markdown and writes file (3.329802ms)
+✔ report handles needs-human results and empty queue (0.937546ms)
+✔ normalizeIssue and SonarClient searchIssues (3.277283ms)
+✔ SonarClient error handling (1.499388ms)
+✔ state management operations (6.962598ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6241.313455
+[2026-12-18T23:31:28Z] tests PASS after chore 7; diff:  4 files changed, 45 insertions(+), 1 deletion(-)
+[2026-12-18T23:31:28Z] pacing sleep 7476s
+[2026-12-19T00:00:55Z] watchdog: wrapper not running, DONE absent, heartbeat=2026-12-18T23:30:40Z, restarting proxies + wrapper
+[2026-12-19T00:00:56Z] night-run start/resume start_epoch=1797623164 passes_done=7 pid=2058
+[2026-12-19T00:00:56Z] === pass 8 elapsed=15292s ===
+gemini-proxy already running on 127.0.0.1:18787
+gemini-proxy already running on 127.0.0.1:1234
+sonar-proxy already running on 127.0.0.1:18788
+[2026-12-19T00:00:59Z] sonar gate: {"projectStatus":{"status":"OK","conditions":[{"status":"OK","metricKey":"new_reliability_rating","comparator":"GT","periodIndex":1,"errorThreshold":"1","actualValue":"1"},{"status":"OK","metricKey":"
+[2026-12-19T00:01:01Z] npm audit exit=1 (registry policy may block; recorded honestly)
+[2026-12-19T00:01:08.295Z] [INFO] Starting Nightcrew workflow run {"config":{"runDir":"runs/2026-12-19-6h/pass-8-crew","offline":false,"dryRun":true}}
+(node:2142) [OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT] Warning: tool calls re-run on resume: no durable tool journal. Set up a tool journal, or move effects after the last workflowInterrupt() call; see https://docs.futureagi.com/docs/omega/orchestration/workflows-execution#pause-inside-a-tool-step
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2026-12-19T00:01:09.907Z] [INFO] Scan source and count {"source":"sonar","count":0}
+[2026-12-19T00:01:09.911Z] [INFO] Ranked counts {"queued":0,"skipped":0}
+[2026-12-19T00:01:13.879Z] [INFO] Workflow run completed {"status":"succeeded","supersteps":8,"workflowRunId":"workflow_run_2bd44c18-7a5f-4855-823f-95d43e68f054"}
+[Nightcrew] Completed successfully. Report written to runs/2026-12-19-6h/pass-8-crew/morning-report.md
+[2026-12-19T00:01:13Z] crew pass 8 exit=0
+[2026-12-19T00:01:13Z] tirion chore: Add unit tests in test/state.test.mjs for branchForIssue sanitization edge cases. Do not change src/. Run npm test.
+[2026-12-19T00:01:55Z] tirion exit=0
+
+> security-night-crew@0.1.0 test
+> node --test test/*.test.mjs
+
+✔ config flag and env parsing (2.02891ms)
+Tests passed!
+✔ test/fixer.test.mjs (3875.668707ms)
+✔ gatekeeper evaluation matrix with strict null handling (1.673668ms)
+[2026-12-19T00:01:56.366Z] [INFO] test message {"key":"value"}
+✔ createLogger logs to events.jsonl (4.240063ms)
+✔ heartbeat writes heartbeat.json (1.227309ms)
+✔ ranks issues by type and severity with stable sort and filters (1.698084ms)
+✔ report builder generates proper markdown and writes file (3.515878ms)
+✔ report handles needs-human results and empty queue (1.319678ms)
+✔ normalizeIssue and SonarClient searchIssues (2.828088ms)
+✔ SonarClient error handling (1.244274ms)
+✔ state management operations (3.385022ms)
+✔ branchForIssue sanitization (0.329453ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3898.958102
+[2026-12-19T00:01:59Z] tests PASS after chore 8; diff:  5 files changed, 52 insertions(+), 1 deletion(-)
+[2026-12-19T00:01:59Z] pacing sleep 8645s
+[2026-12-19T00:30:39Z] watchdog: wrapper not running, DONE absent, heartbeat=2026-12-19T00:00:56Z, restarting proxies + wrapper
+[2026-12-19T00:30:40Z] night-run start/resume start_epoch=1797623164 passes_done=8 pid=1834
+[2026-12-19T00:30:40Z] === pass 9 elapsed=17076s ===
+gemini-proxy already running on 127.0.0.1:18787
+gemini-proxy already running on 127.0.0.1:1234
+sonar-proxy already running on 127.0.0.1:18788
+[2026-12-19T00:30:44Z] sonar gate: {"projectStatus":{"status":"OK","conditions":[{"status":"OK","metricKey":"new_reliability_rating","comparator":"GT","periodIndex":1,"errorThreshold":"1","actualValue":"1"},{"status":"OK","metricKey":"
+[2026-12-19T00:30:46Z] npm audit exit=1 (registry policy may block; recorded honestly)
+[2026-12-19T00:30:53.271Z] [INFO] Starting Nightcrew workflow run {"config":{"runDir":"runs/2026-12-19-6h/pass-9-crew","offline":false,"dryRun":true}}
+(node:1891) [OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT] Warning: tool calls re-run on resume: no durable tool journal. Set up a tool journal, or move effects after the last workflowInterrupt() call; see https://docs.futureagi.com/docs/omega/orchestration/workflows-execution#pause-inside-a-tool-step
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2026-12-19T00:30:54.890Z] [INFO] Scan source and count {"source":"sonar","count":0}
+[2026-12-19T00:30:54.894Z] [INFO] Ranked counts {"queued":0,"skipped":0}
+[2026-12-19T00:30:58.462Z] [INFO] Workflow run completed {"status":"succeeded","supersteps":8,"workflowRunId":"workflow_run_b3adc7c7-aa4e-4499-8162-7da58d913cb2"}
+[Nightcrew] Completed successfully. Report written to runs/2026-12-19-6h/pass-9-crew/morning-report.md
+[2026-12-19T00:30:58Z] crew pass 9 exit=0
+[2026-12-19T00:30:58Z] tirion chore: Add unit tests in test/fixer.test.mjs covering fixIssue dry-run simulation and buildFixerProfile shape. Do not change src/. Run npm test.
+[2026-12-19T00:31:20Z] tirion exit=0
+
+> security-night-crew@0.1.0 test
+> node --test test/*.test.mjs
+
+✔ config flag and env parsing (3.72871ms)
+Tests passed!
+✔ test/fixer.test.mjs (4273.014235ms)
+✔ gatekeeper evaluation matrix with strict null handling (1.650679ms)
+[2026-12-19T00:31:21.793Z] [INFO] test message {"key":"value"}
+✔ createLogger logs to events.jsonl (13.748977ms)
+✔ heartbeat writes heartbeat.json (7.077038ms)
+✔ ranks issues by type and severity with stable sort and filters (2.966685ms)
+✔ report builder generates proper markdown and writes file (49.757029ms)
+✔ report handles needs-human results and empty queue (1.693092ms)
+✔ normalizeIssue and SonarClient searchIssues (2.428547ms)
+✔ SonarClient error handling (1.978461ms)
+✔ state management operations (39.214618ms)
+✔ branchForIssue sanitization (0.483606ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4318.428743
+[2026-12-19T00:31:25Z] tests PASS after chore 9; diff:  5 files changed, 52 insertions(+), 1 deletion(-)
+[2026-12-19T00:31:25Z] pacing sleep 9879s
+[2026-12-19T01:00:43Z] watchdog: wrapper not running, DONE absent (passes_done=9, heartbeat stale); proxies restarted, relaunching wrapper
+[2026-12-19T01:00:43Z] night-run start/resume start_epoch=1797623164 passes_done=9 pid=2049
+[2026-12-19T01:00:43Z] === pass 10 elapsed=18879s ===
+gemini-proxy already running on 127.0.0.1:18787
+gemini-proxy already running on 127.0.0.1:1234
+sonar-proxy already running on 127.0.0.1:18788
+[2026-12-19T01:00:46Z] sonar gate: {"projectStatus":{"status":"OK","conditions":[{"status":"OK","metricKey":"new_reliability_rating","comparator":"GT","periodIndex":1,"errorThreshold":"1","actualValue":"1"},{"status":"OK","metricKey":"
+[2026-12-19T01:00:48Z] npm audit exit=1 (registry policy may block; recorded honestly)
+[2026-12-19T01:00:55.304Z] [INFO] Starting Nightcrew workflow run {"config":{"runDir":"runs/2026-12-19-6h/pass-10-crew","offline":false,"dryRun":true}}
+(node:2104) [OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT] Warning: tool calls re-run on resume: no durable tool journal. Set up a tool journal, or move effects after the last workflowInterrupt() call; see https://docs.futureagi.com/docs/omega/orchestration/workflows-execution#pause-inside-a-tool-step
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2026-12-19T01:00:56.810Z] [INFO] Scan source and count {"source":"sonar","count":0}
+[2026-12-19T01:00:56.814Z] [INFO] Ranked counts {"queued":0,"skipped":0}
+[2026-12-19T01:01:01.562Z] [INFO] Workflow run completed {"status":"succeeded","supersteps":8,"workflowRunId":"workflow_run_1baefba0-30c7-4ba9-8b79-f185d02f25a3"}
+[Nightcrew] Completed successfully. Report written to runs/2026-12-19-6h/pass-10-crew/morning-report.md
+[2026-12-19T01:01:01Z] crew pass 10 exit=0
+[2026-12-19T01:01:01Z] tirion chore: Add unit tests in test/log.test.mjs covering createLogger and heartbeat file output in a temp dir. Do not change src/. Run npm test.
+[2026-12-19T01:01:59Z] tirion exit=0
+
+> security-night-crew@0.1.0 test
+> node --test test/*.test.mjs
+
+✔ config flag and env parsing (3.092596ms)
+Tests passed!
+✔ test/fixer.test.mjs (4864.192709ms)
+✔ gatekeeper evaluation matrix with strict null handling (2.989241ms)
+[2026-12-19T01:02:00.200Z] [INFO] test message {"key":"value"}
+[2026-12-19T01:02:00.204Z] [INFO] first {}
+[2026-12-19T01:02:00.205Z] [WARN] second {}
+✔ createLogger logs to events.jsonl (4.441549ms)
+✔ createLogger initialized logger persists logs (1.40121ms)
+✔ heartbeat writes heartbeat.json (0.935443ms)
+✔ heartbeat updates timestamp on consecutive calls (58.960753ms)
+✔ ranks issues by type and severity with stable sort and filters (51.515802ms)
+✔ report builder generates proper markdown and writes file (3.024194ms)
+✔ report handles needs-human results and empty queue (0.79427ms)
+✔ normalizeIssue and SonarClient searchIssues (2.362512ms)
+✔ SonarClient error handling (51.943063ms)
+✔ state management operations (3.909301ms)
+✔ branchForIssue sanitization (0.321101ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4890.033019
+[2026-12-19T01:02:04Z] tests PASS after chore 10; diff:  5 files changed, 52 insertions(+), 1 deletion(-)
+[2026-12-19T01:02:04Z] pacing sleep 11040s
+[2026-12-19T01:56:16Z] night-run start/resume start_epoch=1797623164 passes_done=10 pid=1974
+[2026-12-19T01:56:16Z] night-run complete duration=22212s passes=10
+[2026-12-19T01:56:16Z] morning report written

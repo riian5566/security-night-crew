@@ -1,0 +1,93 @@
+[2026-12-18T19:46:04Z] night-run start/resume start_epoch=1797623164 passes_done=0 pid=1986
+[2026-12-18T19:46:04Z] === pass 1 elapsed=0s ===
+[2026-12-18T19:46:06Z] sonar gate: {"projectStatus":{"status":"OK","conditions":[{"status":"OK","metricKey":"new_reliability_rating","comparator":"GT","periodIndex":1,"errorThreshold":"1","actualValue":"1"},{"status":"OK","metricKey":"
+[2026-12-18T19:46:07Z] npm audit exit=1 (registry policy may block; recorded honestly)
+[2026-12-18T19:46:21Z] crew pass 1 exit=0
+[2026-12-18T19:46:21Z] tirion chore: Add unit tests in test/fixer.test.mjs covering fixIssue dry-run simulation and buildFixerProfile shape. Do not change src/. Run npm test.
+[2026-12-18T19:46:41Z] tirion exit=0
+[2026-12-18T19:46:46Z] tests PASS after chore 1; diff: 
+[2026-12-18T19:46:46Z] pacing sleep 2958s
+[2026-12-18T20:30:36Z] night-run start/resume start_epoch=1797623164 passes_done=1 pid=1846
+[2026-12-18T20:30:36Z] === pass 2 elapsed=2672s ===
+[2026-12-18T20:30:39Z] sonar gate: {"projectStatus":{"status":"OK","conditions":[{"status":"OK","metricKey":"new_reliability_rating","comparator":"GT","periodIndex":1,"errorThreshold":"1","actualValue":"1"},{"status":"OK","metricKey":"
+[2026-12-18T20:30:41Z] npm audit exit=1 (registry policy may block; recorded honestly)
+[2026-12-18T20:30:56Z] crew pass 2 exit=0
+[2026-12-18T20:30:56Z] tirion chore: Add unit tests in test/log.test.mjs covering createLogger and heartbeat file output in a temp dir. Do not change src/. Run npm test.
+[2026-12-18T20:32:32Z] tirion exit=0
+[2026-12-18T20:32:38Z] tests PASS after chore 2; diff: 
+[2026-12-18T20:32:38Z] pacing sleep 3206s
+[2026-12-18T21:00:45Z] night-run start/resume start_epoch=1797623164 passes_done=2 pid=1879
+[2026-12-18T21:00:45Z] === pass 3 elapsed=4481s ===
+[2026-12-18T21:00:47Z] sonar gate: {"projectStatus":{"status":"OK","conditions":[{"status":"OK","metricKey":"new_reliability_rating","comparator":"GT","periodIndex":1,"errorThreshold":"1","actualValue":"1"},{"status":"OK","metricKey":"
+[2026-12-18T21:00:50Z] npm audit exit=1 (registry policy may block; recorded honestly)
+[2026-12-18T21:01:02Z] crew pass 3 exit=0
+[2026-12-18T21:01:02Z] tirion chore: Add unit tests in test/config.test.mjs for --max-issues, --run-dir and NIGHTCREW_PACE_MS parsing. Do not change src/. Run npm test.
+[2026-12-18T21:02:33Z] tirion exit=0
+[2026-12-18T21:02:38Z] tests PASS after chore 3; diff:  1 file changed, 6 insertions(+)
+[2026-12-18T21:02:38Z] pacing sleep 4406s
+[2026-12-18T21:30:54Z] night-run start/resume start_epoch=1797623164 passes_done=3 pid=1858
+[2026-12-18T21:30:54Z] === pass 4 elapsed=6290s ===
+[2026-12-18T21:30:58Z] sonar gate: {"projectStatus":{"status":"OK","conditions":[{"status":"OK","metricKey":"new_reliability_rating","comparator":"GT","periodIndex":1,"errorThreshold":"1","actualValue":"1"},{"status":"OK","metricKey":"
+[2026-12-18T21:31:00Z] npm audit exit=1 (registry policy may block; recorded honestly)
+[2026-12-18T21:31:12Z] crew pass 4 exit=0
+[2026-12-18T21:31:12Z] tirion chore: Write docs/runbook.md documenting the 6-hour unattended run: proxies, pacing, checkpoint resume, watchdog, morning report. Docs only. Run npm test.
+[2026-12-18T21:32:37Z] tirion exit=0
+[2026-12-18T21:32:43Z] tests PASS after chore 4; diff:  1 file changed, 6 insertions(+)
+[2026-12-18T21:32:43Z] pacing sleep 5601s
+[2026-12-18T22:00:39Z] night-run start/resume start_epoch=1797623164 passes_done=4 pid=1843
+[2026-12-18T22:00:39Z] === pass 5 elapsed=8075s ===
+[2026-12-18T22:00:41Z] sonar gate: {"projectStatus":{"status":"OK","conditions":[{"status":"OK","metricKey":"new_reliability_rating","comparator":"GT","periodIndex":1,"errorThreshold":"1","actualValue":"1"},{"status":"OK","metricKey":"
+[2026-12-18T22:00:43Z] npm audit exit=1 (registry policy may block; recorded honestly)
+[2026-12-18T22:00:58Z] crew pass 5 exit=0
+[2026-12-18T22:00:58Z] tirion chore: Add unit tests in test/sonar.test.mjs for SonarClient error handling with a stubbed fetch. Do not change src/. Run npm test.
+[2026-12-18T22:02:45Z] tirion exit=0
+[2026-12-18T22:02:49Z] tests PASS after chore 5; diff:  2 files changed, 27 insertions(+)
+[2026-12-18T22:02:50Z] pacing sleep 6795s
+[2026-12-18T22:31:27Z] night-run start/resume start_epoch=1797623164 passes_done=5 pid=3560
+[2026-12-18T22:31:27Z] === pass 6 elapsed=9923s ===
+[2026-12-18T22:31:30Z] sonar gate: {"projectStatus":{"status":"OK","conditions":[{"status":"OK","metricKey":"new_reliability_rating","comparator":"GT","periodIndex":1,"errorThreshold":"1","actualValue":"1"},{"status":"OK","metricKey":"
+[2026-12-18T22:31:32Z] npm audit exit=1 (registry policy may block; recorded honestly)
+[2026-12-18T22:31:46Z] crew pass 6 exit=0
+[2026-12-18T22:31:46Z] tirion chore: Add unit tests in test/report.test.mjs for morning report with needs-human results and empty queue. Do not change src/. Run npm test.
+[2026-12-18T22:32:45Z] tirion exit=0
+[2026-12-18T22:32:50Z] tests PASS after chore 6; diff:  3 files changed, 44 insertions(+)
+[2026-12-18T22:32:50Z] pacing sleep 7994s
+[2026-12-18T23:30:40Z] night-run start/resume start_epoch=1797623164 passes_done=6 pid=1843
+[2026-12-18T23:30:40Z] === pass 7 elapsed=13476s ===
+[2026-12-18T23:30:43Z] sonar gate: {"projectStatus":{"status":"OK","conditions":[{"status":"OK","metricKey":"new_reliability_rating","comparator":"GT","periodIndex":1,"errorThreshold":"1","actualValue":"1"},{"status":"OK","metricKey":"
+[2026-12-18T23:30:45Z] npm audit exit=1 (registry policy may block; recorded honestly)
+[2026-12-18T23:30:58Z] crew pass 7 exit=0
+[2026-12-18T23:30:58Z] tirion chore: Review README.md for accuracy against src/config.mjs defaults and fix any drift. Docs only. Run npm test.
+[2026-12-18T23:31:21Z] tirion exit=0
+[2026-12-18T23:31:28Z] tests PASS after chore 7; diff:  4 files changed, 45 insertions(+), 1 deletion(-)
+[2026-12-18T23:31:28Z] pacing sleep 7476s
+[2026-12-19T00:00:56Z] night-run start/resume start_epoch=1797623164 passes_done=7 pid=2058
+[2026-12-19T00:00:56Z] === pass 8 elapsed=15292s ===
+[2026-12-19T00:00:59Z] sonar gate: {"projectStatus":{"status":"OK","conditions":[{"status":"OK","metricKey":"new_reliability_rating","comparator":"GT","periodIndex":1,"errorThreshold":"1","actualValue":"1"},{"status":"OK","metricKey":"
+[2026-12-19T00:01:01Z] npm audit exit=1 (registry policy may block; recorded honestly)
+[2026-12-19T00:01:13Z] crew pass 8 exit=0
+[2026-12-19T00:01:13Z] tirion chore: Add unit tests in test/state.test.mjs for branchForIssue sanitization edge cases. Do not change src/. Run npm test.
+[2026-12-19T00:01:55Z] tirion exit=0
+[2026-12-19T00:01:59Z] tests PASS after chore 8; diff:  5 files changed, 52 insertions(+), 1 deletion(-)
+[2026-12-19T00:01:59Z] pacing sleep 8645s
+[2026-12-19T00:30:40Z] night-run start/resume start_epoch=1797623164 passes_done=8 pid=1834
+[2026-12-19T00:30:40Z] === pass 9 elapsed=17076s ===
+[2026-12-19T00:30:44Z] sonar gate: {"projectStatus":{"status":"OK","conditions":[{"status":"OK","metricKey":"new_reliability_rating","comparator":"GT","periodIndex":1,"errorThreshold":"1","actualValue":"1"},{"status":"OK","metricKey":"
+[2026-12-19T00:30:46Z] npm audit exit=1 (registry policy may block; recorded honestly)
+[2026-12-19T00:30:58Z] crew pass 9 exit=0
+[2026-12-19T00:30:58Z] tirion chore: Add unit tests in test/fixer.test.mjs covering fixIssue dry-run simulation and buildFixerProfile shape. Do not change src/. Run npm test.
+[2026-12-19T00:31:20Z] tirion exit=0
+[2026-12-19T00:31:25Z] tests PASS after chore 9; diff:  5 files changed, 52 insertions(+), 1 deletion(-)
+[2026-12-19T00:31:25Z] pacing sleep 9879s
+[2026-12-19T01:00:43Z] night-run start/resume start_epoch=1797623164 passes_done=9 pid=2049
+[2026-12-19T01:00:43Z] === pass 10 elapsed=18879s ===
+[2026-12-19T01:00:46Z] sonar gate: {"projectStatus":{"status":"OK","conditions":[{"status":"OK","metricKey":"new_reliability_rating","comparator":"GT","periodIndex":1,"errorThreshold":"1","actualValue":"1"},{"status":"OK","metricKey":"
+[2026-12-19T01:00:48Z] npm audit exit=1 (registry policy may block; recorded honestly)
+[2026-12-19T01:01:01Z] crew pass 10 exit=0
+[2026-12-19T01:01:01Z] tirion chore: Add unit tests in test/log.test.mjs covering createLogger and heartbeat file output in a temp dir. Do not change src/. Run npm test.
+[2026-12-19T01:01:59Z] tirion exit=0
+[2026-12-19T01:02:04Z] tests PASS after chore 10; diff:  5 files changed, 52 insertions(+), 1 deletion(-)
+[2026-12-19T01:02:04Z] pacing sleep 11040s
+[2026-12-19T01:56:16Z] night-run start/resume start_epoch=1797623164 passes_done=10 pid=1974
+[2026-12-19T01:56:16Z] night-run complete duration=22212s passes=10
+[2026-12-19T01:56:16Z] morning report written

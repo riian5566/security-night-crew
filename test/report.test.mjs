@@ -23,3 +23,20 @@ test('report builder generates proper markdown and writes file', () => {
   const fileContent = fs.readFileSync(reportPath, 'utf8');
   assert.ok(fileContent.includes('Morning Report'));
 });
+
+test('report handles needs-human results and empty queue', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nightcrew-report-empty-'));
+  const date = '2025-01-02';
+  const queue = [];
+  const skipped = [];
+  const results = [{ key: 'SEED-9', issue: { rule: 'javascript:S0000' }, status: 'needs-human' }];
+
+  const md = buildReport({ date, queue, skipped, results, startedAt: 'now', agentNote: 'Needs attention' });
+  assert.ok(md.includes('needs-human'));
+  assert.ok(md.includes('- **Queued Issues**: 0'));
+
+  const reportPath = writeMorningReport({ runDir: tmpDir, date, queue, skipped, results, startedAt: 'now' });
+  assert.ok(fs.existsSync(reportPath));
+  const fileContent = fs.readFileSync(reportPath, 'utf8');
+  assert.ok(fileContent.includes('needs-human'));
+});

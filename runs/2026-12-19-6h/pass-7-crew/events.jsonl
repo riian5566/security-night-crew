@@ -1,0 +1,4 @@
+{"ts":"2026-12-18T23:30:52.672Z","level":"info","msg":"Starting Nightcrew workflow run","config":{"runDir":"runs/2026-12-19-6h/pass-7-crew","offline":false,"dryRun":true}}
+{"ts":"2026-12-18T23:30:54.424Z","level":"info","msg":"Scan source and count","source":"sonar","count":0}
+{"ts":"2026-12-18T23:30:54.428Z","level":"info","msg":"Ranked counts","queued":0,"skipped":0}
+{"ts":"2026-12-18T23:30:58.425Z","level":"info","msg":"Workflow run completed","status":"succeeded","supersteps":8,"workflowRunId":"workflow_run_c6d97285-5bfa-4d0b-b578-fbc1da4a2287"}
